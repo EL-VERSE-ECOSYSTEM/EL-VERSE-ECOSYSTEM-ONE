@@ -1,26 +1,26 @@
 :root {
-  --page: #f1f4f1;
+  --page: #f7f7f5;
   --surface: #ffffff;
-  --surface-muted: #e7ece9;
-  --ink: #17283b;
-  --muted: #627182;
-  --line: #d7dfdc;
-  --blue: #365fd1;
-  --blue-dark: #2849a9;
-  --mint: #3d8d79;
-  --shadow: 0 22px 60px rgba(27, 44, 58, 0.08);
+  --surface-muted: #ebebe8;
+  --ink: #191919;
+  --muted: #5e5e5b;
+  --line: #d9d9d5;
+  --blue: #b40e61;
+  --blue-dark: #920c4e;
+  --mint: #286750;
+  --shadow: 0 22px 60px rgba(28, 24, 26, 0.08);
 }
 
 html[data-theme='dark'] {
-  --page: #152337;
-  --surface: #1c2d42;
-  --surface-muted: #25384e;
+  --page: #171518;
+  --surface: #211d21;
+  --surface-muted: #302a30;
   --ink: #f0f3f5;
-  --muted: #b0becb;
-  --line: #35495e;
-  --blue: #8ca9ff;
-  --blue-dark: #b2c4ff;
-  --mint: #7bcab4;
+  --muted: #c1b9c0;
+  --line: #443c43;
+  --blue: #f07ab1;
+  --blue-dark: #ffa6ce;
+  --mint: #a4d3bc;
   --shadow: 0 22px 60px rgba(2, 8, 18, 0.22);
 }
 
@@ -54,6 +54,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -725,6 +726,184 @@ textarea:focus-visible {
   color: #a23c35;
   font-size: 0.78rem;
   line-height: 1.5;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+.hero-section[data-enter] {
+  animation: hero-enter 420ms ease-out both;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-fact {
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pathway-item {
+  width: 100%;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pathway-item.is-selected {
+  background: var(--surface-muted);
+}
+
+.pathway-item:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.pathway-logo,
+.arm-card-logo {
+  flex: 0 0 auto;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.pathway-indicator {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.pathway-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 26px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pathway-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pathway-footer .button {
+  flex: 0 0 auto;
+}
+
+.arm-card-logo {
+  width: 48px;
+  height: 48px;
+}
+
+.arm-link {
+  min-height: 44px;
+}
+
+.field-group select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.dashboard-account {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dashboard-arm {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.dashboard-arm.is-selected {
+  border-color: var(--blue);
+  background: var(--surface-muted);
+}
+
+.dashboard-arm:disabled {
+  cursor: wait;
+}
+
+.dashboard-arm > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  .pathway-footer {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px 18px 18px;
+  }
+
+  .pathway-footer .button {
+    width: 100%;
+  }
+
+  .dashboard-account > span {
+    display: none;
+  }
+
+  .dashboard-arm {
+    align-items: flex-start;
+  }
+
+  .dashboard-arm > span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section[data-enter] {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {

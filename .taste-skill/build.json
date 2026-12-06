@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000",
+ "root": null,
+ "kind": "software",
+ "category": "career ecosystem platform",
+ "primary": "Create an account",
+ "rounds": 3,
+ "start": "2026-12-06T15:25:41.157Z",
+ "by": "gate.mjs --start"
+}

@@ -1,13 +1,50 @@
 import React from 'react';
-import { ThemeToggle } from '@elverse/shared-ui';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'EL VERSE | Career paths for learners and builders',
+    template: '%s | EL VERSE',
+  },
+  description:
+    'Choose a starting point across five connected communities for learning, building, work, and connection.',
+  openGraph: {
+    title: 'EL VERSE | Career paths for learners and builders',
+    description:
+      'Choose a starting point across five connected communities for learning, building, work, and connection.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EL VERSE | Career paths for learners and builders',
+    description:
+      'Choose a starting point across five connected communities for learning, building, work, and connection.',
+  },
+  icons: {
+    icon: '/favicon.svg',
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#f7f7f5',
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         {children}
-        <ThemeToggle />
       </body>
     </html>
   );
