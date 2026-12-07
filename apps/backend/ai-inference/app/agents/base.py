@@ -12,6 +12,21 @@ class BaseAgent:
     def __init__(self):
         self.client = AsyncOpenAI(api_key=settings.openai_api_key or "mock-key")
 
+    def _local_reply(self, message: str) -> str:
+        q = message.lower()
+        if self.persona == "menato":
+            if any(k in q for k in ["start", "begin", "new", "e rank", "beginner"]):
+                return "Start at E rank: pick one track, learn the foundations, and build one small thing every week. Consistency beats speed. Tell me your track (Frontend, Backend, Fullstack, Mobile, Data & AI, or DevOps) and I’ll map your first two weeks."
+            if any(k in q for k in ["rank up", "promot", "c to b", "b to a", "next rank"]):
+                return "To rank up in ELITES, focus on real projects, explain your decisions, and show consistency. Ask a tutor/mentor for a review when you have work you’re proud of—rank-ups come from demonstrated skill, not time spent."
+            if "frontend" in q:
+                return "Frontend path (E→A): HTML/CSS foundations → JavaScript → React → accessibility/performance/testing. Build something real at every step."
+            if "backend" in q:
+                return "Backend path (E→A): one language well → APIs & databases → auth/validation/testing → deployment. Build small services that solve real problems."
+            if "data" in q or "ai" in q:
+                return "Data & AI path (D→S): Python foundations → data analysis → ML essentials → LLM apps/RAG → capstone. Keep it practical and project-based."
+        return f"I'm {self.persona.capitalize()} for ELITES. Ask me about tracks, the E–S rank system, or your next learning step. (Live model not configured; set OPENAI_API_KEY for full AI responses.)"
+
     async def stream_chat(
         self,
         message: str,
@@ -27,7 +42,8 @@ class BaseAgent:
         tools = registry.openai_schemas(self.persona)
 
         if not settings.openai_api_key or settings.openai_api_key == "mock-key":
-            yield {"type": "text_delta", "content": f"[{self.persona.upper()}] Response to: {message}"}
+            # Provide a useful local fallback so Mentor AI works out of the box.
+            yield {"type": "text_delta", "content": self._local_reply(message)}
             yield {"type": "done"}
             return
 
