@@ -9,8 +9,8 @@ const links = [
   { href: "/#tracks", label: "Tracks" },
   { href: "/#mentors", label: "Mentors" },
   { href: "/#ranks", label: "Rank system" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/mentor", label: "Mentor AI" },
+  { href: "/learn", label: "Learn" },
+  { href: "/learn/mentor-ai", label: "Mentor AI" },
 ];
 
 export function SiteNav() {
@@ -59,7 +59,7 @@ export function SiteNav() {
         </nav>
 
         <div className="nav-actions">
-          <Link className="nav-login" href="/dashboard">Log in</Link>
+          <Link className="nav-login" href="/learn">Log in</Link>
           <Link className="btn btn-primary btn-learner btn-sm" href="/#apply">Apply to ELITES</Link>
         </div>
       </div>
