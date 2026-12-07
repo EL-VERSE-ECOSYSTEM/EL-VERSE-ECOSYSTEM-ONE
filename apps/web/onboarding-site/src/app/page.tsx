@@ -6,6 +6,7 @@ import { arms } from '../lib/arms';
 export default function HomePage() {
   return (
     <main className="site-shell" id="top">
+      <a className="skip-link" href="#communities">Skip to communities</a>
       <header className="site-header">
         <Link className="wordmark" href="/" aria-label="EL VERSE home">
           <span className="wordmark-symbol" aria-hidden="true">E</span>

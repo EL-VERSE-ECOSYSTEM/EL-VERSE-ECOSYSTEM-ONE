@@ -94,6 +94,7 @@ export function DashboardWorkspace({
 
   return (
     <main className="dashboard-shell">
+      <a className="skip-link" href="#starting-point-title">Skip to your starting point</a>
       <header className="dashboard-header">
         <Link className="wordmark" href="/" aria-label="EL VERSE home">
           <span className="wordmark-symbol" aria-hidden="true">E</span>

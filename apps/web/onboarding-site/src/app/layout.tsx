@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
+import { ThemeToggle } from '@elverse/shared-ui';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -21,6 +22,10 @@ export const metadata: Metadata = {
     description:
       'Choose a starting point across five connected communities for learning, building, work, and connection.',
   },
+  other: {
+    'page-type': 'software',
+    'site-kind': 'software',
+  },
   icons: {
     icon: '/favicon.svg',
   },
@@ -34,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion="on">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -45,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <ThemeToggle />
       </body>
     </html>
   );

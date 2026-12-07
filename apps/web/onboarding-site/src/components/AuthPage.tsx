@@ -35,6 +35,7 @@ export function AuthPage({ mode, initialArm }: { mode: AuthMode; initialArm?: Ar
 
   return (
     <main className="auth-shell">
+      <a className="skip-link" href="#auth-title">Skip to sign-in form</a>
       <aside className="auth-aside">
         <Link className="wordmark" href="/" aria-label="EL VERSE home">
           <span className="wordmark-symbol" aria-hidden="true">E</span>
