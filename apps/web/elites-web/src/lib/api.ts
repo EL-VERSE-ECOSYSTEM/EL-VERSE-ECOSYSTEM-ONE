@@ -11,7 +11,7 @@ export type Rank = "S" | "A" | "B" | "C" | "D" | "E";
 
 export interface Track { id?: string; slug: string; name: string; level: string; duration: string; description: string; outcomes: string[]; modules: string[]; color: "blue"|"green"|"purple"; }
 export interface Mentor { id: string; name: string; role: string; focus?: string; stack?: string[]; rank: Rank; bio: string; accent?: "blue"|"green"|"purple"; rating?: number; reviews?: number; hourly_rate?: number; currency?: string; status?: string; timezone?: string; }
-export interface Course { id: string; slug: string; title: string; description?: string; summary?: string; stack?: string; rank: Rank; price: number; lessons?: number; duration?: string; outcomes?: string[]; status?: string; }
+export interface Course { id: string; slug: string; title: string; description?: string; summary?: string; stack?: string; rank?: Rank; rank_required?: Rank; price: number; lessons?: number; duration?: string; duration_mins?: number; outcomes?: string[]; status?: string; cover_url?: string; }
 export interface MentorSession { id: string; mentor_id?: string; mentor_name?: string; learner_name?: string; stack: string; topic: string; scheduled_at: string; duration_min: number; status: string; amount: number; currency: string; }
 export interface Enrollment { id: string; user_id: string; track_slug?: string; course_id?: string; rank: Rank; progress: number; status: string; }
 
@@ -92,17 +92,17 @@ export async function getMentor(id: string): Promise<Mentor | null> {
 }
 
 export async function getCourses(): Promise<Course[]> {
-  const data = await apiFetch<any>("/api/v1/courses");
+  const data = await apiFetch<any>("/v1/elites/courses");
   const api = asArray<Course>(data, ["items", "courses", "data"]);
   if (api.length) return api;
-  return sbSelect<Course>("courses");
+  return sbSelect<Course>("elites_courses");
 }
 
 export async function getCourse(slugOrId: string): Promise<Course | null> {
-  const data = await apiFetch<any>(`/api/v1/courses/${encodeURIComponent(slugOrId)}`);
+  const data = await apiFetch<any>(`/v1/elites/courses/${encodeURIComponent(slugOrId)}`);
   if (data && (data.id || data.slug || data.title)) return data as Course;
   if (data?.item || data?.course) return (data.item || data.course) as Course;
-  return (await sbSelectOne<Course>("courses", "slug", slugOrId)) || (await sbSelectOne<Course>("courses", "id", slugOrId));
+  return (await sbSelectOne<Course>("elites_courses", "slug", slugOrId)) || (await sbSelectOne<Course>("elites_courses", "id", slugOrId));
 }
 
 export async function getSessions(): Promise<MentorSession[]> {

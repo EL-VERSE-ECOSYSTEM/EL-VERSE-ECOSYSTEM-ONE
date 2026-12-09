@@ -27,6 +27,7 @@ type config struct {
 type initializeRequest struct {
 	Purpose   string `json:"purpose"`
 	RelatedID string `json:"relatedId"`
+	Coupon    string `json:"coupon"`
 }
 type bankAccountRequest struct {
 	BankName      string `json:"bank_name"`
@@ -43,25 +44,35 @@ type identity struct {
 	Email string `json:"email"`
 }
 type resource struct {
-	ID          string      `json:"id"`
-	ClientID    string      `json:"client_id"`
-	Amount      json.Number `json:"amount"`
-	TotalAmount json.Number `json:"total_amount"`
-	Budget      json.Number `json:"budget"`
-	ProjectID   string      `json:"project_id"`
-	Status      string      `json:"status"`
-	Currency    string      `json:"currency"`
+	ID           string      `json:"id"`
+	ClientID     string      `json:"client_id"`
+	Amount       json.Number `json:"amount"`
+	TotalAmount  json.Number `json:"total_amount"`
+	Budget       json.Number `json:"budget"`
+	ProjectID    string      `json:"project_id"`
+	Status       string      `json:"status"`
+	Currency     string      `json:"currency"`
+	Stack        string      `json:"stack"`
+	RankRequired string      `json:"rank_required"`
+	LearnerID    string      `json:"learner_id"`
+	InternID     string      `json:"intern_id"`
 }
 type payment struct {
-	ID        string      `json:"id"`
-	Arm       string      `json:"arm"`
-	UserID    string      `json:"user_id"`
-	Purpose   string      `json:"purpose"`
-	RelatedID string      `json:"related_id"`
-	Amount    json.Number `json:"amount"`
-	Currency  string      `json:"currency"`
-	Status    string      `json:"status"`
-	Reference string      `json:"reference"`
+	ID        string         `json:"id"`
+	Arm       string         `json:"arm"`
+	UserID    string         `json:"user_id"`
+	Purpose   string         `json:"purpose"`
+	RelatedID string         `json:"related_id"`
+	Amount    json.Number    `json:"amount"`
+	Currency  string         `json:"currency"`
+	Status    string         `json:"status"`
+	Reference string         `json:"reference"`
+	Metadata  map[string]any `json:"metadata"`
+}
+type courseCoupon struct {
+	Code       string `json:"code"`
+	Email      string `json:"email"`
+	PercentOff int    `json:"percent_off"`
 }
 type paystackResponse struct {
 	Status  bool   `json:"status"`
@@ -116,7 +127,7 @@ func main() {
 }
 
 func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
-	if arm != "elcoders" && arm != "elspace" {
+	if arm != "elcoders" && arm != "elspace" && arm != "elites" && arm != "elaccess" {
 		http.Error(w, "Unknown arm", 404)
 		return
 	}
@@ -138,6 +149,14 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 		http.Error(w, "Unsupported EL SPACE payment purpose", 400)
 		return
 	}
+	if arm == "elites" && in.Purpose != "course" && in.Purpose != "mentorship_session" {
+		http.Error(w, "Unsupported ELITES payment purpose", 400)
+		return
+	}
+	if arm == "elaccess" && in.Purpose != "premium_verification" {
+		http.Error(w, "Unsupported EL ACCESS payment purpose", 400)
+		return
+	}
 	user, token, err := authenticate(r, c, arm)
 	if err != nil {
 		http.Error(w, "Authentication required", 401)
@@ -150,6 +169,18 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 	if err := db(r.Context(), c, http.MethodGet, "user_roles?select=role,status&user_id=eq."+user.ID+"&arm=eq."+arm+"&status=eq.active", nil, &roles); err != nil || len(roles) == 0 {
 		http.Error(w, "Active account required on this arm", 403)
 		return
+	}
+	if arm == "elites" {
+		allowed := false
+		for _, role := range roles {
+			if role.Role == "learner" || role.Role == "tutor" {
+				allowed = true
+			}
+		}
+		if !allowed {
+			http.Error(w, "ELITES learner access is required", 403)
+			return
+		}
 	}
 	var res []resource
 	table, filter := "", ""
@@ -166,6 +197,15 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 	if arm == "elspace" && in.Purpose == "escrow" {
 		table = "elspace_contracts"
 		filter = "client_id=eq." + user.ID + "&status=eq.pending_escrow"
+	}
+	if arm == "elites" && in.Purpose == "course" {
+		table, filter = "elites_courses", "status=eq.published"
+	}
+	if arm == "elites" && in.Purpose == "mentorship_session" {
+		table, filter = "elites_mentorship_sessions", "learner_id=eq."+user.ID+"&status=eq.pending_payment"
+	}
+	if arm == "elaccess" && in.Purpose == "premium_verification" {
+		table, filter = "elaccess_premium_verifications", "intern_id=eq."+user.ID+"&status=eq.pending"
 	}
 	if table == "" {
 		http.Error(w, "Payment purpose requires a supported billable record", 400)
@@ -208,13 +248,78 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 	if arm == "elspace" {
 		selectFields = "id,client_id,total_amount,status,currency"
 	}
+	if arm == "elites" && in.Purpose == "course" {
+		selectFields = "id,amount:price,currency,stack,rank_required,status"
+	}
+	if arm == "elites" && in.Purpose == "mentorship_session" {
+		selectFields = "id,amount,currency,status,learner_id"
+	}
+	if arm == "elaccess" && in.Purpose == "premium_verification" {
+		selectFields = "id,amount,currency,status,intern_id"
+	}
 	if !(arm == "elcoders" && in.Purpose == "milestone") {
 		if err := db(r.Context(), c, http.MethodGet, table+"?select="+selectFields+"&id=eq."+in.RelatedID+"&"+filter, nil, &res); err != nil || len(res) != 1 {
 			http.Error(w, "Billable record not found or not payable", 404)
 			return
 		}
 	}
+	if arm == "elites" && in.Purpose == "course" {
+		var ranks []struct {
+			ToRank string `json:"to_rank"`
+		}
+		if err := db(r.Context(), c, http.MethodGet, "elites_rank_history?select=to_rank&user_id=eq."+user.ID+"&stack=eq."+url.QueryEscape(res[0].Stack)+"&order=created_at.desc&limit=1", nil, &ranks); err != nil {
+			http.Error(w, "Could not check learner rank", 500)
+			return
+		}
+		learnerRank := "E"
+		if len(ranks) > 0 {
+			learnerRank = ranks[0].ToRank
+		}
+		if rankValue(learnerRank) < rankValue(res[0].RankRequired) {
+			http.Error(w, "Course rank requirement has not been met", 403)
+			return
+		}
+		var enrolled []map[string]any
+		if err := db(r.Context(), c, http.MethodGet, "elites_enrollments?select=id&user_id=eq."+user.ID+"&course_id=eq."+in.RelatedID, nil, &enrolled); err != nil || len(enrolled) > 0 {
+			http.Error(w, "Learner is already enrolled", 409)
+			return
+		}
+	}
+	metadata := map[string]any{"arm": arm, "purpose": in.Purpose, "related_id": in.RelatedID, "user_id": user.ID}
 	amount := res[0].Amount
+	if strings.TrimSpace(in.Coupon) != "" {
+		if arm != "elites" || in.Purpose != "course" {
+			http.Error(w, "Coupon codes apply only to an ELITES course purchase", 400)
+			return
+		}
+		var coupons []courseCoupon
+		query := "elites_coupons?select=code,email,percent_off&code=eq." + url.QueryEscape(strings.TrimSpace(in.Coupon)) + "&email=eq." + url.QueryEscape(user.Email) + "&redeemed_at=is.null&expires_at=gt." + url.QueryEscape(time.Now().UTC().Format(time.RFC3339))
+		if err := db(r.Context(), c, http.MethodGet, query, nil, &coupons); err != nil || len(coupons) != 1 || coupons[0].PercentOff <= 0 || coupons[0].PercentOff > 100 {
+			http.Error(w, "Coupon is invalid, expired, or belongs to another email", 400)
+			return
+		}
+		fullPriceMinor, err := toMinor(string(amount))
+		if err != nil || fullPriceMinor <= 0 {
+			http.Error(w, "Coupon cannot be used for a free course", 409)
+			return
+		}
+		discounted := (fullPriceMinor*int64(100-coupons[0].PercentOff) + 50) / 100
+		amount = json.Number(fmt.Sprintf("%d.%02d", discounted/100, discounted%100))
+		metadata["coupon_code"] = coupons[0].Code
+	}
+	if arm == "elites" && in.Purpose == "mentorship_session" {
+		if len(res) != 1 || res[0].LearnerID != user.ID {
+			http.Error(w, "Mentorship session is not payable by this learner", 404)
+			return
+		}
+	}
+	if arm == "elaccess" && in.Purpose == "premium_verification" && (len(res) != 1 || res[0].InternID != user.ID) {
+		http.Error(w, "Premium verification is not payable by this intern", 404)
+		return
+	}
+	if amount == "" {
+		amount = res[0].Amount
+	}
 	if arm == "elcoders" && in.Purpose == "deposit" {
 		amount, err = thirtyPercent(res[0].Budget)
 		if err != nil {
@@ -239,7 +344,7 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 	if currency == "" {
 		currency = "NGN"
 	}
-	row := payment{Arm: arm, UserID: user.ID, Purpose: in.Purpose, RelatedID: in.RelatedID, Amount: amount, Currency: currency, Status: "pending", Reference: ref}
+	row := payment{Arm: arm, UserID: user.ID, Purpose: in.Purpose, RelatedID: in.RelatedID, Amount: amount, Currency: currency, Status: "pending", Reference: ref, Metadata: metadata}
 	created := []payment{}
 	if err := db(r.Context(), c, http.MethodPost, "payments", row, &created); err != nil || len(created) != 1 {
 		http.Error(w, "Could not create payment record", 500)
@@ -271,7 +376,7 @@ func initialize(w http.ResponseWriter, r *http.Request, c config, arm string) {
 			return
 		}
 	}
-	body := map[string]any{"email": user.Email, "amount": kobo, "currency": currency, "reference": ref, "callback_url": os.Getenv("PAYSTACK_CALLBACK_URL"), "metadata": map[string]any{"arm": arm, "purpose": in.Purpose, "related_id": in.RelatedID, "user_id": user.ID}}
+	body := map[string]any{"email": user.Email, "amount": kobo, "currency": currency, "reference": ref, "callback_url": os.Getenv("PAYSTACK_CALLBACK_URL"), "metadata": metadata}
 	var ps paystackResponse
 	if err := paystack(r.Context(), c, http.MethodPost, "transaction/initialize", body, &ps); err != nil || !ps.Status || ps.Data.AuthorizationURL == "" {
 		_ = patchPayment(r.Context(), c, ref, map[string]any{"status": "failed"})
@@ -327,7 +432,7 @@ func webhook(w http.ResponseWriter, r *http.Request, c config) {
 		return
 	}
 	var rows []payment
-	if err := db(r.Context(), c, http.MethodGet, "payments?select=id,arm,user_id,purpose,related_id,amount,currency,status,reference&reference=eq."+url.QueryEscape(evt.Data.Reference), nil, &rows); err != nil || len(rows) != 1 {
+	if err := db(r.Context(), c, http.MethodGet, "payments?select=id,arm,user_id,purpose,related_id,amount,currency,status,reference,metadata&reference=eq."+url.QueryEscape(evt.Data.Reference), nil, &rows); err != nil || len(rows) != 1 {
 		http.Error(w, "Payment reference not found", 404)
 		return
 	}
@@ -367,9 +472,20 @@ func fulfill(ctx context.Context, c config, p payment) error {
 		return db(ctx, c, http.MethodPost, "rpc/fulfill_elcoders_payment", map[string]string{"p_payment": p.ID}, nil)
 	case "escrow":
 		return db(ctx, c, http.MethodPost, "rpc/fund_elspace_escrow", map[string]string{"p_contract": p.RelatedID, "p_payment": p.ID}, nil)
+	case "course", "mentorship_session", "premium_verification":
+		return db(ctx, c, http.MethodPost, "rpc/fulfill_arm_payment", map[string]string{"p_payment": p.ID}, nil)
 	default:
 		return fmt.Errorf("no fulfillment for purpose %q", p.Purpose)
 	}
+}
+
+func rankValue(rank string) int {
+	for i, value := range []string{"E", "D", "C", "B", "A", "S"} {
+		if rank == value {
+			return i
+		}
+	}
+	return -1
 }
 
 func approvePayout(w http.ResponseWriter, r *http.Request, c config, arm, id string) {

@@ -24,7 +24,7 @@ export default async function Home() {
       <header className="nav-wrap">
         <nav className="nav" aria-label="Primary">
           <Link className="brand" href="/" aria-label="ELITES home">
-            <span className="brand-mark" aria-hidden="true"><Icon d={icons.spark} size={18} /></span>
+            <img className="brand-logo" src="/assets/elites-logo.jpeg" alt="" />
             <span className="brand-name">ELITES</span>
           </Link>
           <div className="nav-links">
@@ -35,8 +35,8 @@ export default async function Home() {
             <a href="#faq">FAQ</a>
           </div>
           <div className="nav-actions">
-            <Link className="nav-login" href="/learn">Log in</Link>
-            <Link className="btn btn-primary btn-sm" href="#apply">Apply to learn</Link>
+            <Link className="nav-login" href="/login">Log in</Link>
+            <Link className="btn btn-primary btn-sm" href="/onboarding">Take the survey</Link>
           </div>
         </nav>
       </header>
@@ -49,12 +49,13 @@ export default async function Home() {
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span className="eyebrow-dot" aria-hidden="true" />The tech academy for real growth</p>
-            <h1 className="hero-title">Learn the skill.<br /><span className="text-blue">Earn the rank.</span></h1>
-            <p className="hero-lead">ELITES is a tech academy for people who want more than tutorials. Learn with mentors, build real projects, and move from E to S with a clear path.</p>
+            <h1 className="hero-title">Stop watching tutorials.<br /><span className="text-blue">Start building with a mentor.</span></h1>
+            <p className="hero-lead">Twelve weeks from zero to hired. Real projects. Real mentors. Real proof.</p>
             <div className="hero-cta">
-              <Link className="btn btn-primary btn-arrow" href="#apply">Apply to learn <Icon d={icons.arrow} size={18} /></Link>
-              <Link className="btn btn-ghost" href="#how"><span className="btn-icon-circle" aria-hidden="true"><Icon d={icons.play} size={14} /></span>See how it works</Link>
+              <Link className="btn btn-primary btn-arrow" href="/onboarding">Take the 5-minute survey — 50% off <Icon d={icons.arrow} size={18} /></Link>
+              <Link className="btn btn-ghost" href="/courses"><span className="btn-icon-circle" aria-hidden="true"><Icon d={icons.play} size={14} /></span>Browse courses</Link>
             </div>
+            <div className="hero-badges"><span>🎓 Rank-based progression</span><span>🤖 Mentor AI</span><span>💼 Build and earn</span></div>
             <div className="hero-proof">
               <div className="proof-avatars" aria-hidden="true">
                 <span className="avatar av-1">A</span><span className="avatar av-2">K</span><span className="avatar av-3">M</span><span className="avatar av-4">E</span>
@@ -160,7 +161,7 @@ export default async function Home() {
           </div>)}
           <div className="mentor-cta-banner">
             <div><h3>Not learning alone. Not stuck guessing.</h3><p>Every learner gets mentor guidance plus Mentor AI for the moments in between.</p></div>
-            <Link className="btn btn-outline" href="#apply">Meet the academy</Link>
+            <Link className="btn btn-outline" href="/register">Meet the academy</Link>
           </div>
         </div>
       </section>
@@ -254,27 +255,14 @@ export default async function Home() {
               <div className="apply-point"><Icon d={icons.check} size={18} /><span>A clear path from E to S</span></div>
             </div>
           </div>
-          <form className="apply-form" action="#" method="post">
-            <div className="field"><label htmlFor="name">Full name</label><input id="name" name="name" type="text" autoComplete="name" placeholder="Your name" required /></div>
-            <div className="field"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required /></div>
-            <div className="field"><label htmlFor="track">Track you’re interested in</label>
-              <select id="track" name="track" defaultValue="">
-                <option value="" disabled>Choose a track</option>
-                {tracks.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}
-                <option value="not-sure">I'm not sure yet</option>
-              </select>
-            </div>
-            <div className="field"><label htmlFor="goal">What do you want to achieve?</label><textarea id="goal" name="goal" rows={4} placeholder="Tell us a little about your goal..." /></div>
-            <button type="submit" className="btn btn-primary btn-full btn-arrow">Apply to ELITES <Icon d={icons.arrow} size={18} /></button>
-            <p className="form-note">By applying, you agree to be contacted about your application. No spam.</p>
-          </form>
+          <div className="apply-form apply-form-ready"><p className="form-note">Start with a short survey so we can suggest a track and apply your first-course offer.</p><Link className="btn btn-primary btn-full btn-arrow" href="/onboarding">Take the 5-minute survey <Icon d={icons.arrow} size={18} /></Link><Link className="apply-direct" href="/register">Already know your path? Create an account →</Link></div>
         </div>
       </section>
 
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <div className="brand brand-footer"><span className="brand-mark" aria-hidden="true"><Icon d={icons.spark} size={18} /></span><span className="brand-name">ELITES</span></div>
+            <div className="brand brand-footer"><img className="brand-logo" src="/assets/elites-logo.jpeg" alt="" /><span className="brand-name">ELITES</span></div>
             <p className="footer-tagline">A tech academy built on real mentorship.<br />From E to S, one project at a time.</p>
           </div>
           <div className="footer-cols">

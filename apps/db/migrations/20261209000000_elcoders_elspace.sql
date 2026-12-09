@@ -413,24 +413,8 @@ CREATE POLICY elspace_disputes_read ON public.elspace_disputes FOR SELECT TO aut
 CREATE POLICY elspace_subscriptions_read ON public.elspace_subscriptions FOR SELECT TO authenticated USING (client_id = (SELECT auth.uid()) OR public.is_arm_admin('elspace'));
 
 -- Private realtime topics: policies reject cross-arm admins and non-participants.
-ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS elverse_arm_topic_read ON realtime.messages;
-CREATE POLICY elverse_arm_topic_read ON realtime.messages FOR SELECT TO authenticated USING (
-  CASE
-    WHEN (SELECT realtime.topic()) LIKE 'project:%' THEN public.can_read_elcoders_project(substring((SELECT realtime.topic()) from 9)::uuid)
-    WHEN (SELECT realtime.topic()) LIKE 'contract:%' THEN public.can_read_elspace_contract(substring((SELECT realtime.topic()) from 9)::uuid)
-    WHEN (SELECT realtime.topic()) LIKE 'gig:%' THEN EXISTS (
-      SELECT 1 FROM public.elspace_gigs g WHERE g.id = substring((SELECT realtime.topic()) from 5)::uuid
-      AND (g.client_id = (SELECT auth.uid()) OR EXISTS (SELECT 1 FROM public.elspace_proposals p WHERE p.gig_id = g.id AND p.freelancer_id = (SELECT auth.uid())) OR public.is_arm_admin('elspace')))
-    WHEN (SELECT realtime.topic()) LIKE 'freelancer:%' THEN substring((SELECT realtime.topic()) from 12)::uuid = (SELECT auth.uid())
-    WHEN (SELECT realtime.topic()) = 'elcoders:sessions' THEN public.is_arm_admin('elcoders')
-    WHEN (SELECT realtime.topic()) = 'elspace:sessions' THEN public.is_arm_admin('elspace')
-    WHEN (SELECT realtime.topic()) = 'elcoders:projects' OR (SELECT realtime.topic()) IN ('elcoders:leads','elcoders:payouts','elcoders:review') THEN public.is_arm_admin('elcoders')
-    WHEN (SELECT realtime.topic()) IN ('elspace:payouts','elspace:disputes','elspace:review') THEN public.is_arm_admin('elspace')
-    WHEN (SELECT realtime.topic()) LIKE 'user:%' THEN substring((SELECT realtime.topic()) from 6)::uuid = (SELECT auth.uid())
-    ELSE false
-  END
-);
+-- Supabase owns realtime.messages. Application migrations must not alter its
+-- table or policies; configure private-channel authorization as project owner.
 
 -- Note: writes, verification state changes, escrow ledger updates and realtime
 -- broadcasts are intentionally performed by trusted backend code, not clients.
@@ -773,15 +757,27 @@ REVOKE ALL ON public.elcoders_conversations FROM anon,authenticated;
 GRANT SELECT ON public.elcoders_conversations TO authenticated;
 CREATE POLICY elcoders_conversations_read ON public.elcoders_conversations FOR SELECT TO authenticated USING
   (client_id=(SELECT auth.uid()) OR developer_id=(SELECT auth.uid()) OR public.is_arm_admin('elcoders'));
-DROP POLICY IF EXISTS "Users view own messages" ON public.messages;
-DROP POLICY IF EXISTS "Users insert own messages" ON public.messages;
-CREATE POLICY elverse_messages_read ON public.messages FOR SELECT TO authenticated USING (
-  EXISTS(SELECT 1 FROM public.elcoders_conversations c JOIN public.user_roles r ON r.user_id=(SELECT auth.uid()) AND r.arm='elcoders' AND r.status='active'
-    WHERE c.id=messages.channel_id AND (c.client_id=(SELECT auth.uid()) OR c.developer_id=(SELECT auth.uid()) OR public.is_arm_admin('elcoders')))
+CREATE TABLE IF NOT EXISTS public.elcoders_messages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  channel_id uuid NOT NULL REFERENCES public.elcoders_conversations(id) ON DELETE CASCADE,
+  sender_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  content text NOT NULL CHECK (length(content) BETWEEN 1 AND 20000),
+  created_at timestamptz NOT NULL DEFAULT now()
 );
-CREATE POLICY elverse_messages_insert ON public.messages FOR INSERT TO authenticated WITH CHECK (
-  sender_id=(SELECT auth.uid()) AND EXISTS(SELECT 1 FROM public.elcoders_conversations c JOIN public.user_roles r ON r.user_id=(SELECT auth.uid()) AND r.arm='elcoders' AND r.status='active'
-    WHERE c.id=messages.channel_id AND (c.client_id=(SELECT auth.uid()) OR c.developer_id=(SELECT auth.uid())))
+CREATE INDEX IF NOT EXISTS idx_elcoders_messages_channel_created ON public.elcoders_messages(channel_id,created_at);
+ALTER TABLE public.elcoders_messages ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.elcoders_messages FROM anon,authenticated;
+GRANT SELECT,INSERT ON public.elcoders_messages TO authenticated;
+CREATE POLICY elcoders_messages_read ON public.elcoders_messages FOR SELECT TO authenticated USING (
+  EXISTS(SELECT 1 FROM public.elcoders_conversations c JOIN public.user_roles r
+    ON r.user_id=(SELECT auth.uid()) AND r.arm='elcoders' AND r.status='active'
+    WHERE c.id=elcoders_messages.channel_id
+      AND (c.client_id=(SELECT auth.uid()) OR c.developer_id=(SELECT auth.uid()) OR public.is_arm_admin('elcoders')))
+);
+CREATE POLICY elcoders_messages_insert ON public.elcoders_messages FOR INSERT TO authenticated WITH CHECK (
+  sender_id=(SELECT auth.uid()) AND EXISTS(SELECT 1 FROM public.elcoders_conversations c JOIN public.user_roles r
+    ON r.user_id=(SELECT auth.uid()) AND r.arm='elcoders' AND r.status='active'
+    WHERE c.id=elcoders_messages.channel_id AND (c.client_id=(SELECT auth.uid()) OR c.developer_id=(SELECT auth.uid())))
 );
 
 CREATE OR REPLACE FUNCTION public.assign_elcoders_project(p_md uuid,p_project uuid,p_developer uuid) RETURNS uuid

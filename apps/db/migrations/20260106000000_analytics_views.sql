@@ -7,7 +7,7 @@ SELECT
   DATE(created_at) AS date,
   COUNT(DISTINCT user_id) AS active_users,
   COUNT(*) AS total_events,
-  COUNT(DISTINCT session_id) AS total_sessions
+  COUNT(DISTINCT NULLIF(properties->>'session_id', '')) AS total_sessions
 FROM analytics_events
 GROUP BY DATE(created_at)
 WITH DATA;

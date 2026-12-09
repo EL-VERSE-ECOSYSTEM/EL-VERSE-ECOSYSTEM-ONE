@@ -21,7 +21,7 @@ export function SiteNav() {
     <header className="site-nav">
       <div className="nav-inner">
         <Link className="brand" href="/" aria-label="ELITES home">
-          <span className="brand-mark" aria-hidden="true">E</span>
+          <img className="brand-logo" src="/assets/elites-logo.jpeg" alt="" />
           <span>
             <span className="brand-name">ELI<span>TES</span></span>
             <span className="brand-tag">Tech Academy</span>
