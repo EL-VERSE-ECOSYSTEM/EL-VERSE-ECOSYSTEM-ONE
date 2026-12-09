@@ -291,12 +291,39 @@ CREATE INDEX IF NOT EXISTS idx_elspace_subscriptions_client ON public.elspace_su
 
 -- Existing support tables are shared by the legacy app; explicitly scope every
 -- ticket and message to an arm so a user or arm administrator cannot cross-read.
+-- Keep this migration usable when it is applied on its own in Supabase SQL
+-- Editor, where the older support-ticket migration may not have been applied.
+CREATE TABLE IF NOT EXISTS public.support_tickets (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.profiles(user_id) ON DELETE CASCADE,
+  subject text NOT NULL,
+  description text NOT NULL,
+  category text CHECK (category IN ('billing','technical','account','feature_request','other')),
+  priority text DEFAULT 'medium' CHECK (priority IN ('low','medium','high','urgent')),
+  status text DEFAULT 'open' CHECK (status IN ('open','in_progress','waiting_customer','resolved','closed')),
+  assigned_to uuid REFERENCES public.profiles(user_id),
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS public.ticket_messages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  ticket_id uuid NOT NULL REFERENCES public.support_tickets(id) ON DELETE CASCADE,
+  sender_id uuid NOT NULL REFERENCES public.profiles(user_id) ON DELETE CASCADE,
+  sender_type text NOT NULL CHECK (sender_type IN ('customer','agent','system')),
+  body text NOT NULL,
+  created_at timestamptz DEFAULT now()
+);
 ALTER TABLE public.support_tickets ADD COLUMN IF NOT EXISTS arm text NOT NULL DEFAULT 'elites';
 ALTER TABLE public.support_tickets DROP CONSTRAINT IF EXISTS support_tickets_arm_check;
 ALTER TABLE public.support_tickets ADD CONSTRAINT support_tickets_arm_check
   CHECK (arm IN ('elites','elcoders','elspace','elaccess','nexel'));
 ALTER TABLE public.ticket_messages ADD COLUMN IF NOT EXISTS is_internal boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS idx_support_tickets_arm_status ON public.support_tickets(arm,status,priority,updated_at DESC);
+ALTER TABLE public.support_tickets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ticket_messages ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.support_tickets, public.ticket_messages FROM anon, authenticated;
+GRANT SELECT, INSERT ON public.support_tickets, public.ticket_messages TO authenticated;
+GRANT ALL ON public.support_tickets, public.ticket_messages TO service_role;
 DROP POLICY IF EXISTS "Users view own support tickets" ON public.support_tickets;
 DROP POLICY IF EXISTS "Users insert support tickets" ON public.support_tickets;
 DROP POLICY IF EXISTS "Users view messages for accessible tickets" ON public.ticket_messages;

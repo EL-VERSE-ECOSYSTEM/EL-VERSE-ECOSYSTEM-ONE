@@ -1,1 +1,2 @@
-export default function Page(){return <main className="shell"><div className="auth-wrap"><section className="auth-card"><h1>Application under review</h1><p>Your developer profile is waiting for the EL CODERS team to review your stack and portfolio. We’ll email you when access is ready.</p><a href="/">Back to EL CODERS</a></section></div></main>}
+import ElcodersLogo from '../elcoders-logo';
+export default function Page(){return <main className="shell"><div className="auth-wrap"><section className="auth-card"><ElcodersLogo size="large"/><h1>Application under review</h1><p>Your developer profile is waiting for the EL CODERS team to review your stack and portfolio. We’ll email you when access is ready.</p><a href="/">Back to EL CODERS</a></section></div></main>}

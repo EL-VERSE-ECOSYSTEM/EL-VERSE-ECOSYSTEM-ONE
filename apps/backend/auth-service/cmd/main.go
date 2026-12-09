@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"time"
@@ -68,7 +69,14 @@ func register(w http.ResponseWriter, r *http.Request, c config, arm string) {
 	// Supabase has one auth identity per email. On a second-arm registration,
 	// authenticate the existing identity first, then attach only this arm's role.
 	var auth authReply
-	err := call(r, http.MethodPost, c.URL+"/auth/v1/signup", c.AnonKey, "", map[string]any{"email": in.Email, "password": in.Password, "data": map[string]any{"full_name": in.FullName}}, &auth)
+	// Keep confirmation links on the registration arm. A shared Supabase
+	// project must not send EL CODERS users through EL SPACE (or vice versa).
+	verifyURL := strings.TrimRight(os.Getenv(strings.ToUpper(arm)+"_SITE_URL"), "/")
+	if verifyURL == "" {
+		verifyURL = "https://" + arm + ".elverse.com"
+	}
+	verifyURL += "/verify-email?verified=1"
+	err := call(r, http.MethodPost, c.URL+"/auth/v1/signup?redirect_to="+url.QueryEscape(verifyURL), c.AnonKey, "", map[string]any{"email": in.Email, "password": in.Password, "data": map[string]any{"full_name": in.FullName}}, &auth)
 	if err != nil {
 		err = call(r, http.MethodPost, c.URL+"/auth/v1/token?grant_type=password", c.AnonKey, "", map[string]any{"email": in.Email, "password": in.Password}, &auth)
 		if err != nil || auth.User.ID == "" {
@@ -147,11 +155,27 @@ func login(w http.ResponseWriter, r *http.Request, c config, arm string) {
 		return
 	}
 	var active *roleRow
-	for i := range roles { if roles[i].Status == "active" { active = &roles[i]; break } }
+	for i := range roles {
+		if roles[i].Status == "active" {
+			active = &roles[i]
+			break
+		}
+	}
 	if active == nil {
-		for _, role := range roles { if role.Status == "suspended" { respond(w, 403, map[string]string{"redirect": "/suspended"}); return } }
-		for _, role := range roles { if role.Status == "pending" { respond(w, 403, map[string]string{"redirect": "/pending-approval"}); return } }
-		http.Error(w, "No active account for this arm", 403); return
+		for _, role := range roles {
+			if role.Status == "suspended" {
+				respond(w, 403, map[string]string{"redirect": "/suspended"})
+				return
+			}
+		}
+		for _, role := range roles {
+			if role.Status == "pending" {
+				respond(w, 403, map[string]string{"redirect": "/pending-approval"})
+				return
+			}
+		}
+		http.Error(w, "No active account for this arm", 403)
+		return
 	}
 	secure := r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https"
 	http.SetCookie(w, &http.Cookie{Name: arm + "_session", Value: auth.AccessToken, Domain: "." + arm + ".elverse.com", Path: "/", HttpOnly: true, Secure: secure, SameSite: http.SameSiteLaxMode, MaxAge: 3600})
