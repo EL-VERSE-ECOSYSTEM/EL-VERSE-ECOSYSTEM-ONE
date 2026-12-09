@@ -1,4 +1,5 @@
 import React from 'react';
+import './styles.css';
 import { ThemeToggle } from '@elverse/shared-ui';
 import { PwaClient } from '@elverse/pwa';
 
@@ -16,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body style={{ margin: 0, fontFamily: 'sans-serif' }}>
         {children}
         <ThemeToggle />
-              <PwaClient appName="NEXEL" installDisabled={false} />
+        <PwaClient appName="NEXEL" installDisabled={false} />
       </body>
     </html>
   );

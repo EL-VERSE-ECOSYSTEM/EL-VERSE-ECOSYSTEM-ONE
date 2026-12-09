@@ -18,19 +18,22 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/v1/') || url.pathname.startsWith('/auth/') || url.pathname.startsWith('/realtime/')) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then((response) => {
-      if (response.ok) caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone()));
+    const network = fetch(request).then((response) => {
+      if (response.ok) return caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone())).then(() => response);
       return response;
-    }).catch(async () => (await caches.match(request)) || (await caches.match('/offline')) || Response.error()));
+    });
+    event.waitUntil(network.then(() => undefined, () => undefined));
+    event.respondWith(network.catch(async () => (await caches.match(request)) || (await caches.match('/offline')) || Response.error()));
     return;
   }
 
   if (['style', 'script', 'image', 'font'].includes(request.destination)) {
+    const update = fetch(request).then((response) => {
+      if (response.ok) return caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone())).then(() => response);
+      return response;
+    });
+    event.waitUntil(update.then(() => undefined, () => undefined));
     event.respondWith(caches.match(request).then((cached) => {
-      const update = fetch(request).then((response) => {
-        if (response.ok) caches.open(CACHE_VERSION).then((cache) => cache.put(request, response.clone()));
-        return response;
-      });
       return cached || update;
     }));
   }

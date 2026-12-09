@@ -14,6 +14,10 @@ type PwaClientProps = {
 
 const cooldownMs = 30 * 24 * 60 * 60 * 1000;
 
+function dismissedKey(appName: string): string {
+  return `elverse:pwa-install-dismissed:${appName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+}
+
 export function PwaClient({ appName, installDisabled = false }: PwaClientProps) {
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState(false);
@@ -26,7 +30,7 @@ export function PwaClient({ appName, installDisabled = false }: PwaClientProps) 
     if (installDisabled) return;
     const onPrompt = (event: Event) => {
       event.preventDefault();
-      const savedAt = Number(localStorage.getItem('elverse:pwa-install-dismissed') || 0);
+      const savedAt = Number(localStorage.getItem(dismissedKey(appName)) || 0);
       if (Date.now() - savedAt >= cooldownMs) {
         setInstallEvent(event as BeforeInstallPromptEvent);
         setShowInstall(true);
@@ -45,7 +49,7 @@ export function PwaClient({ appName, installDisabled = false }: PwaClientProps) 
   };
 
   const dismiss = () => {
-    localStorage.setItem('elverse:pwa-install-dismissed', String(Date.now()));
+    localStorage.setItem(dismissedKey(appName), String(Date.now()));
     setShowInstall(false);
   };
 

@@ -5,7 +5,8 @@ const nextConfig = {
     "@elverse/shared-ui",
     "@elverse/shared-types",
     "@elverse/shared-api",
-    "@elverse/shared-supabase"
+    "@elverse/shared-supabase",
+    "@elverse/pwa"
   ],
   async headers() {
     const securityHeaders = [
