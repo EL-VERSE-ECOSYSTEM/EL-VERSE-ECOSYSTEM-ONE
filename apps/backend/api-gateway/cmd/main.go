@@ -25,8 +25,9 @@ func main() {
 	app.Use(logger.New())
 	app.Use(requestid.New())
 	app.Use(cors.New(cors.Config{
-		AllowOrigins: cfg.AllowedOrigins,
-		AllowHeaders: "Origin, Content-Type, Accept, Authorization",
+		AllowOrigins:     cfg.AllowedOrigins,
+		AllowHeaders:     "Origin, Content-Type, Accept, Authorization",
+		AllowCredentials: true,
 	}))
 	app.Use(limiter.New(limiter.Config{
 		Max:        100,
@@ -55,7 +56,22 @@ func main() {
 	}
 
 	app.All("/v1/auth/*", proxyService("http://localhost:10001"))
+	app.All("/v1/elcoders/auth/*", proxyService("http://localhost:10001"))
+	app.All("/v1/elspace/auth/*", proxyService("http://localhost:10001"))
 	app.All("/v1/payments/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elcoders/payments/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elspace/payments/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elcoders/payouts/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elspace/payouts/*", proxyService("http://localhost:10002"))
+	app.Post("/v1/elspace/freelancer/payouts/request", proxyService("http://localhost:10002"))
+	app.Post("/v1/elcoders/bank-accounts", proxyService("http://localhost:10002"))
+	app.Post("/v1/elspace/bank-accounts", proxyService("http://localhost:10002"))
+	app.Get("/v1/elcoders/admin/payouts", proxyService("http://localhost:10002"))
+	app.Get("/v1/elspace/admin/payouts", proxyService("http://localhost:10002"))
+	app.All("/v1/elcoders/admin/payouts/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elspace/admin/payouts/*", proxyService("http://localhost:10002"))
+	app.All("/v1/elspace/*", proxyService("http://localhost:10010"))
+	app.All("/v1/elcoders/*", proxyService("http://localhost:10011"))
 	app.All("/v1/webhooks/*", proxyService("http://localhost:10002"))
 	app.All("/v1/ai/*", proxyService("http://localhost:10003"))
 	app.All("/v1/automation/*", proxyService("http://localhost:10004"))

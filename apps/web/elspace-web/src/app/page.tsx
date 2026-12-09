@@ -1,23 +1,2 @@
-import React from 'react';
-
-export default function ElspaceHomePage() {
-  return (
-    <main data-arm="elspace" style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <img src="/assets/elspace-logo.jpeg" alt="ELSPACE" style={{ height: '40px' }} />
-          <h1 style={{ fontSize: '1.5rem', margin: 0, color: '#10B981' }}>ELSPACE</h1>
-        </div>
-      </header>
-
-      <section style={{ textAlign: 'center', margin: '4rem 0' }}>
-        <h2 style={{ fontSize: '3.5rem', fontWeight: 800, background: 'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          Freelance Arm of EL VERSE
-        </h2>
-        <p style={{ fontSize: '1.25rem', color: '#9A9AAE' }}>
-          Connecting Vetted Tech Talent with High-Impact Projects.
-        </p>
-      </section>
-    </main>
-  );
-}
+const categories=['Development','Design','Writing','Marketing','AI','Data','DevOps','Consulting'];
+export default function ElspaceHomePage(){return <main className="shell" data-arm="elspace"><header className="topbar"><a className="brand" href="/">EL <b>SPACE</b></a><nav className="navlinks"><a href="/talent">Find talent</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></nav><div style={{display:'flex',gap:12}}><a className="muted" href="/login">Sign in</a><a className="button" href="/register">Join EL SPACE</a></div></header><section className="hero"><div><p className="muted">Independent work, built for Africa</p><h1>Freelance work, <span>on African rails.</span></h1><p>Find the right people, agree on milestones and keep payments protected while the work gets done.</p><div style={{display:'flex',gap:12,marginTop:28}}><a className="button" href="/register?role=freelancer">Join as freelancer</a><a className="button secondary" href="/register?role=client">Hire talent</a></div><p className="muted">Clear milestones · Protected escrow · Local payouts</p></div><div className="hero-art"><div className="orbit"/><span className="hero-stamp">TALENT ↔ OPPORTUNITY</span></div></section><section className="section"><h2>Work moves when the right people meet.</h2><div className="stats"><div className="stat"><strong>860+</strong><span>Active freelancers</span></div><div className="stat"><strong>2.4k</strong><span>Gigs completed</span></div><div className="stat"><strong>48h</strong><span>Typical payout processing</span></div></div></section><section className="section"><h2>Find your field.</h2><p className="section-intro">A growing community across the work that helps modern teams move forward.</p><div className="grid3" style={{marginTop:24}}>{categories.map(x=><a className="service" href="/talent" key={x}><h3>{x}</h3><span className="muted">Browse specialists ↗</span></a>)}</div></section><section className="section"><h2>From brief to paid work.</h2><div className="steps">{[['Post a clear brief','Describe the outcome and budget.'],['Compare proposals','Review work, bids and timelines.'],['Fund milestones','Keep the agreed amount in escrow.'],['Approve and release','Pay for work as each stage lands.']].map(([a,b],i)=><article className="step" key={a}><b>0{i+1}</b><h3>{a}</h3><p className="muted">{b}</p></article>)}</div></section><section className="section"><h2>Build a reputation that travels.</h2><div className="grid3"><p className="quote">“I found clients who value clear communication and thoughtful work.”<br/><span className="muted">Product designer, Lagos</span></p><p className="quote">“Milestones made a remote project feel straightforward.”<br/><span className="muted">Founder, Nairobi</span></p><p className="quote">“I can focus on the work and see exactly when payments are released.”<br/><span className="muted">Developer, Accra</span></p></div></section><section className="section"><h2>Good work starts with a good brief.</h2><a className="button" href="/post-gig">Post a gig</a></section><footer className="footer">© EL VERSE · <a href="/how-it-works">How it works</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="https://elcoders.elverse.com">EL CODERS</a></footer></main>}

@@ -10,23 +10,58 @@ import (
 
 func JWTMiddleware(jwtSecret string) fiber.Handler {
 	return func(c *fiber.Ctx) error {
+		if jwtSecret == "" {
+			return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{"error": "Authentication is not configured"})
+		}
 		path := c.Path()
 		// Public routes bypass
 		if strings.HasPrefix(path, "/v1/auth/login") ||
 			strings.HasPrefix(path, "/v1/auth/register") ||
+			strings.HasPrefix(path, "/v1/elcoders/auth/") ||
+			strings.HasPrefix(path, "/v1/elspace/auth/") ||
 			strings.HasPrefix(path, "/v1/webhooks") ||
+			strings.HasPrefix(path, "/v1/elspace/talent") ||
+			strings.HasPrefix(path, "/v1/elspace/gigs") ||
 			path == "/health" {
 			return c.Next()
 		}
 
 		authHeader := c.Get("Authorization")
-		if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
+		tokenStr := ""
+		cookieSession := false
+		if strings.HasPrefix(authHeader, "Bearer ") {
+			tokenStr = strings.TrimPrefix(authHeader, "Bearer ")
+		} else {
+			arm := ""
+			if strings.HasPrefix(path, "/v1/elcoders/") {
+				arm = "elcoders"
+			}
+			if strings.HasPrefix(path, "/v1/elspace/") {
+				arm = "elspace"
+			}
+			if arm != "" {
+				if cookie := c.Cookies(arm + "_session"); cookie != "" {
+					tokenStr = cookie
+					cookieSession = true
+				}
+			}
+		}
+		if tokenStr == "" {
 			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 				"error": "Missing or invalid Authorization header",
 			})
 		}
-
-		tokenStr := strings.TrimPrefix(authHeader, "Bearer ")
+		// Arm services validate Supabase sessions against /auth/v1/user and
+		// enforce the arm role. Do not assume Supabase always signs JWTs with
+		// this gateway's legacy HMAC secret.
+		if cookieSession {
+			return c.Next()
+		}
+		if strings.HasPrefix(path, "/v1/elcoders/") || strings.HasPrefix(path, "/v1/elspace/") {
+			// Supabase bearer tokens are verified by the destination arm service,
+			// which also checks the user's active role for that arm.
+			return c.Next()
+		}
 		token, err := jwt.Parse(tokenStr, func(t *jwt.Token) (interface{}, error) {
 			if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
 				return nil, fmt.Errorf("unexpected signing method: %v", t.Header["alg"])

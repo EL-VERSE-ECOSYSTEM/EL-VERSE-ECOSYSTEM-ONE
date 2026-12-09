@@ -1,32 +1,9 @@
-import React from 'react';
-
-export default function ElcodersHomePage() {
-  return (
-    <main data-arm="elcoders" style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <img src="/assets/elcoders-logo.webp" alt="ELCODERS" style={{ height: '40px' }} />
-          <h1 style={{ fontSize: '1.5rem', margin: 0, color: '#0066FF' }}>ELCODERS</h1>
-        </div>
-        <nav style={{ display: 'flex', gap: '1.5rem' }}>
-          <a href="#services" style={{ color: '#C4C4D4', textDecoration: 'none' }}>Solutions</a>
-          <a href="#products" style={{ color: '#C4C4D4', textDecoration: 'none' }}>Products</a>
-          <a href="#tech" style={{ color: '#C4C4D4', textDecoration: 'none' }}>Tech Matrix</a>
-          <a href="#pricing" style={{ color: '#C4C4D4', textDecoration: 'none' }}>Investment</a>
-        </nav>
-      </header>
-
-      <section style={{ textAlign: 'center', margin: '4rem 0' }}>
-        <h2 style={{ fontSize: '3.5rem', fontWeight: 800, background: 'linear-gradient(135deg, #0066FF 0%, #00D4FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          Your Idea + Our Code = Scalable Success
-        </h2>
-        <p style={{ fontSize: '1.25rem', color: '#9A9AAE', maxWidth: '600px', margin: '1rem auto' }}>
-          24hr First Commit Guarantee. 12+ MVPs Shipped, 500+ Hours Code Delivered, 98% Client Satisfaction.
-        </p>
-        <button style={{ padding: '1rem 2rem', fontSize: '1rem', background: 'linear-gradient(135deg, #0066FF 0%, #00D4FF 100%)', border: 'none', borderRadius: '12px', color: 'white', fontWeight: 600, cursor: 'pointer' }}>
-          Book Free Consultation
-        </button>
-      </section>
-    </main>
-  );
-}
+const services=[['Product engineering','From a first working release to the systems that carry your next million users.'],['Web applications','Fast, accessible interfaces backed by software your team can own.'],['Mobile products','iOS and Android experiences built around how people actually work.'],['AI systems','Practical AI features connected to your data and business workflows.'],['Cloud and DevOps','A secure delivery pipeline, clear observability and dependable releases.'],['Product security','Threat reviews and fixes built into the engineering process.']];
+export default function ElcodersHomePage(){return <main className="shell" data-arm="elcoders"><header className="topbar"><a className="brand" href="/">EL <b>CODERS</b></a><nav className="navlinks"><a href="/services">Services</a><a href="/products">Products</a><a href="/tech-matrix">Technology</a><a href="/investment">Pricing</a></nav><div style={{display:'flex',gap:10}}><a className="muted" href="/login">Sign in</a><a className="button" href="/consultation">Book a call</a></div></header>
+<section className="hero"><div><p className="muted">Engineering for ambitious teams</p><h1>Your idea + our code = <span>scalable success.</span></h1><p>From whiteboard to worldwide in four weeks. A senior engineering partner, clear ownership and a first commit in 24 hours.</p><div style={{display:'flex',gap:12,marginTop:28}}><a className="button" href="/consultation">Book free consultation</a><a className="button secondary" href="/services">Explore services</a></div><p className="muted" style={{fontSize:13}}>24hr first commit · Day-one risk-free · 100% ownership</p></div><div className="hero-art" aria-label="Abstract orbital illustration"><div className="orbit"/><span className="hero-stamp">IDEA → PRODUCT → MOMENTUM</span></div></section>
+<section className="section"><div className="stats"><div className="stat"><strong>12+</strong><span>MVPs shipped</span></div><div className="stat"><strong>500+</strong><span>Developer hours</span></div><div className="stat"><strong>98%</strong><span>Client satisfaction</span></div></div></section>
+<section className="section" id="services"><h2>One engineering partner.<br/>From the first sketch onward.</h2><p className="section-intro">A focused team that joins your tools, ships in small increments and leaves your company with code it owns.</p><div className="grid3" style={{marginTop:28}}>{services.map(([t,d])=><article className="service" key={t}><h3>{t}</h3><p>{d}</p><a href="/services">Explore service ↗</a></article>)}</div></section>
+<section className="section"><h2>A working rhythm that keeps moving.</h2><div className="steps">{[['Pick a slot','Align on the problem and the first milestone.'],['Grant repo access','Your codebase stays yours from day one.'],['We join your tools','Slack, issues and reviews fit your workflow.'],['Wake up to a commit','See progress in your repository every day.']].map(([a,b],i)=><article className="step" key={a}><b>0{i+1}</b><h3>{a}</h3><p className="muted">{b}</p></article>)}</div></section>
+<section className="section"><h2>Plans that match the stage.</h2><div className="grid3">{[['SCOUT','$323+','A clear first step'],['SQUAD','$2,258+','A product team'],['CTO','$4,193+','Technical leadership']].map(([a,b,c])=><article className="service" key={a}><p className="muted">{a}</p><h3>{b}</h3><p>{c}</p><a className="button secondary" href="/investment">See the plan</a></article>)}</div></section>
+<section className="section"><h2>Good work earns trust.</h2><div className="grid3"><p className="quote">“They took our rough workflow and made it a product the whole team can rely on.”<br/><span className="muted">Founder, fintech</span></p><p className="quote">“Every week we could see what shipped, what changed and what was next.”<br/><span className="muted">Product lead, SaaS</span></p><p className="quote">“The handoff was clean. We own the code and know how to keep building.”<br/><span className="muted">CEO, health tech</span></p></div></section>
+<section className="section"><h2>Start with a conversation.</h2><p className="section-intro">Tell us what you want to build. We’ll help shape the first useful milestone.</p><a className="button" href="/consultation">Book free consultation</a></section><footer className="footer">© EL VERSE · <a href="/faq">FAQ</a> · <a href="/careers">Careers</a> · <a href="/register">Create account</a> · <a href="https://elspace.elverse.com">EL SPACE</a></footer></main>}

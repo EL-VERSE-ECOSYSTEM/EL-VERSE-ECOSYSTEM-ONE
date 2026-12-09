@@ -1,0 +1,1 @@
+export default function Page(){return <main className="shell"><div className="auth-wrap"><section className="auth-card"><h1>Check your inbox</h1><p>Open the verification link we sent to your email. Once verified, sign in to continue.</p><a className="button" href="/login">Return to sign in</a></section></div></main>}

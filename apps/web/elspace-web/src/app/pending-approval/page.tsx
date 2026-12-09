@@ -1,0 +1,1 @@
+export default function Page(){return <main className="shell"><div className="auth-wrap"><section className="auth-card"><h1>Your profile is being reviewed</h1><p>Our EL SPACE team is reviewing your freelancer profile. We’ll email you when your marketplace account is active.</p><a href="/">Back to EL SPACE</a></section></div></main>}

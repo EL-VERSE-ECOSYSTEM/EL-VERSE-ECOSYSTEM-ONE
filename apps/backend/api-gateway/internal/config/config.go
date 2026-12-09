@@ -17,11 +17,11 @@ func LoadConfig() *Config {
 	}
 	jwtSecret := os.Getenv("JWT_SECRET")
 	if jwtSecret == "" {
-		jwtSecret = "default-secret-key-change-in-prod"
+		jwtSecret = os.Getenv("SUPABASE_JWT_SECRET")
 	}
 	allowedOrigins := os.Getenv("ALLOWED_ORIGINS")
 	if allowedOrigins == "" {
-		allowedOrigins = "*"
+		allowedOrigins = "https://elcoders.elverse.com,https://elspace.elverse.com"
 	}
 	return &Config{
 		Port:           port,
