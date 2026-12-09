@@ -1,40 +1,32 @@
 import Link from "next/link";
 import { PageHead, StatusPill } from "../../components/ui";
-import { sessions } from "../../lib/catalog";
+import { getSessions } from "../../lib/api";
 
-export default function MentorDashboard() {
+export const dynamic = "force-dynamic";
+
+export default async function MentorDashboard() {
+  const sessions = await getSessions();
   const pending = sessions.filter(s => s.status === "pending_payment" || s.status === "confirmed");
+  const completed = sessions.filter(s => s.status === "completed");
+  const earnings = completed.reduce((n,s)=>n+Math.round((s.amount||0)*0.85),0);
   return (
     <div>
-      <PageHead eyebrow="Mentor dashboard" title="Welcome back, Amara." lead="Manage your sessions, learners, and earnings. You are an active Rank S mentor for Frontend/React." actions={<Link className="btn btn-primary btn-learner btn-sm" href="/mentor/availability" style={{background:"var(--tutor)"}}>Set availability</Link>} />
+      <PageHead eyebrow="Mentor dashboard" title="Welcome back." lead="Manage your sessions, learners, and earnings. Data loads in real time from the backend." actions={<Link className="btn btn-primary btn-mentor btn-arrow btn-sm" href="/mentor/sessions">View sessions</Link>} />
       <div className="kpi-grid">
-        <div className="kpi"><p className="kpi-label">Upcoming sessions</p><p className="kpi-value">2</p><p className="kpi-note">Next: Dec 10, 2:00 PM</p></div>
-        <div className="kpi"><p className="kpi-label">Pending requests</p><p className="kpi-value">1</p><p className="kpi-note">Needs response</p></div>
-        <div className="kpi"><p className="kpi-label">Rating</p><p className="kpi-value">4.9</p><p className="kpi-note">38 reviews</p></div>
-        <div className="kpi"><p className="kpi-label">Net earnings (Dec)</p><p className="kpi-value" style={{fontSize:28}}>₦127k</p><p className="kpi-note">After 15% platform fee</p></div>
+        <div className="kpi"><p className="kpi-label">Pending / upcoming</p><p className="kpi-value" style={{color:"#16A34A"}}>{pending.length}</p><p className="kpi-note">Needs attention</p></div>
+        <div className="kpi"><p className="kpi-label">Sessions (all)</p><p className="kpi-value">{sessions.length}</p><p className="kpi-note">From backend</p></div>
+        <div className="kpi"><p className="kpi-label">Completed</p><p className="kpi-value">{completed.length}</p><p className="kpi-note">All time</p></div>
+        <div className="kpi"><p className="kpi-label">Net earnings</p><p className="kpi-value">₦{earnings.toLocaleString()}</p><p className="kpi-note">After 15% fee</p></div>
       </div>
-      <div className="two-col">
-        <div className="panel">
-          <div className="panel-head"><div><p className="panel-title">Upcoming sessions</p><p className="panel-sub">Sessions confirmed after Paystack payment verification.</p></div><Link className="btn btn-soft btn-sm" href="/mentor/sessions">View all</Link></div>
-          <div className="row-list">
-            {pending.map(s => (
-              <div className="row-item" key={s.id}>
-                <div><p className="row-title">{s.topic}</p><p className="row-meta">{s.learnerName} · {s.stack} · {new Date(s.scheduledAt).toLocaleString()}</p></div>
-                <div className="row-actions"><StatusPill status={s.status} /><Link className="btn btn-soft btn-sm" href={`/mentor/sessions/${s.id}`}>Open</Link></div>
-              </div>
+      <div className="panel">
+        <div className="table-wrap">
+          <div style={{padding:"18px 22px", borderBottom:"1px solid var(--line)"}}><p className="dash-card-label" style={{margin:0}}>Sessions</p></div>
+          {sessions.length === 0 ? <div className="empty"><p className="empty-title">No sessions yet</p><p className="empty-text">Sessions will appear here in real time.</p></div> : (
+          <table className="table"><thead><tr><th>Learner</th><th>Topic</th><th>When</th><th>Status</th><th></th></tr></thead><tbody>
+            {sessions.slice(0,8).map(s => (
+              <tr key={s.id}><td className="t-strong">{s.learner_name || "Learner"}</td><td>{s.topic}<div style={{fontSize:12,color:"var(--ink-faint)",fontWeight:500}}>{s.stack}</div></td><td>{s.scheduled_at ? new Date(s.scheduled_at).toLocaleString() : "—"}</td><td><StatusPill status={s.status} /></td><td><Link className="btn btn-soft btn-sm" href={`/mentor/sessions/${s.id}`}>Open</Link></td></tr>
             ))}
-          </div>
-        </div>
-        <div className="panel panel-pad">
-          <p className="dash-card-label">Mentor status</p>
-          <div className="panel-rows">
-            <div className="panel-row"><span className="panel-row-label">Rank</span><span className="panel-row-value" style={{color:"#C89B2C", fontWeight:800}}>S (Elite)</span></div>
-            <div className="panel-row"><span className="panel-row-label">Verified stacks</span><span className="panel-row-value">React, Frontend</span></div>
-            <div className="panel-row"><span className="panel-row-label">Payout</span><span className="panel-row-value">85% net (15% platform fee)</span></div>
-            <div className="panel-row"><span className="panel-row-label">Rule</span><span className="panel-row-value">Mentor role is stack-scoped</span></div>
-          </div>
-          <div className="dash-divider" />
-          <p style={{fontSize:14, color:"var(--ink-muted)", lineHeight:1.75}}>Only Rank S learners can be promoted to Mentor. Promotion is approved by MD, ELITES and scoped to a specific stack.</p>
+          </tbody></table>)}
         </div>
       </div>
     </div>

@@ -21,13 +21,49 @@ type Track struct {
 }
 
 type Mentor struct {
-	ID     string `json:"id"`
-	Name   string `json:"name"`
-	Role   string `json:"role"`
-	Focus  string `json:"focus"`
-	Rank   string `json:"rank"`
-	Bio    string `json:"bio"`
-	Accent string `json:"accent"`
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	Role      string   `json:"role"`
+	Focus     string   `json:"focus"`
+	Stack     []string `json:"stack"`
+	Rank      string   `json:"rank"`
+	Bio       string   `json:"bio"`
+	Accent    string   `json:"accent"`
+	Rating    float64  `json:"rating"`
+	Reviews   int      `json:"reviews"`
+	HourlyRate int     `json:"hourly_rate"`
+	Currency  string   `json:"currency"`
+	Status    string   `json:"status"`
+	Timezone  string   `json:"timezone"`
+}
+
+type Course struct {
+	ID          string   `json:"id"`
+	Slug        string   `json:"slug"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Summary     string   `json:"summary"`
+	Stack       string   `json:"stack"`
+	Rank        string   `json:"rank"`
+	Price       int      `json:"price"`
+	Lessons     int      `json:"lessons"`
+	Duration    string   `json:"duration"`
+	Outcomes    []string `json:"outcomes"`
+	Status      string   `json:"status"`
+}
+
+type Session struct {
+	ID          string `json:"id"`
+	MentorID    string `json:"mentor_id"`
+	MentorName  string `json:"mentor_name"`
+	LearnerName string `json:"learner_name"`
+	Stack       string `json:"stack"`
+	Topic       string `json:"topic"`
+	ScheduledAt string `json:"scheduled_at"`
+	DurationMin int    `json:"duration_min"`
+	Status      string `json:"status"`
+	Amount      int    `json:"amount"`
+	Currency    string `json:"currency"`
 }
 
 type Rank struct {
@@ -63,23 +99,36 @@ var tracks = []Track{
 }
 
 var mentors = []Mentor{
-	{ID: "m-1", Name: "Amara Osei", Role: "Senior Frontend Engineer", Focus: "Frontend & product UI", Rank: "S", Accent: "blue", Bio: "8 years building web products. Helps learners turn rough ideas into clean interfaces."},
-	{ID: "m-2", Name: "Daniel Mensah", Role: "Backend Architect", Focus: "APIs, systems, databases", Rank: "S", Accent: "green", Bio: "Designs reliable services and teaches the habits that make software last."},
-	{ID: "m-3", Name: "Lina Park", Role: "Fullstack Lead", Focus: "From idea to shipped product", Rank: "A", Accent: "purple", Bio: "Guides builders through the full stack with a calm, practical approach."},
-	{ID: "m-4", Name: "Kwesi Boateng", Role: "DevOps Engineer", Focus: "Cloud, CI/CD, reliability", Rank: "A", Accent: "green", Bio: "Makes deployment feel boring—in the best way. Strong on fundamentals."},
+	{ID: "m-1", Name: "Amara Osei", Role: "Senior Frontend Engineer", Focus: "Frontend & product UI", Stack: []string{"Frontend", "React"}, Rank: "S", Accent: "blue", Bio: "8 years building web products. Helps learners turn rough ideas into clean interfaces.", Rating: 4.9, Reviews: 38, HourlyRate: 15000, Currency: "NGN", Status: "active", Timezone: "Africa/Lagos"},
+	{ID: "m-2", Name: "Daniel Mensah", Role: "Backend Architect", Focus: "APIs, systems, databases", Stack: []string{"Backend", "Go"}, Rank: "S", Accent: "green", Bio: "Designs reliable services and teaches the habits that make software last.", Rating: 4.8, Reviews: 24, HourlyRate: 18000, Currency: "NGN", Status: "active", Timezone: "Africa/Accra"},
+	{ID: "m-3", Name: "Lina Park", Role: "Fullstack Lead", Focus: "From idea to shipped product", Stack: []string{"Fullstack"}, Rank: "S", Accent: "purple", Bio: "Guides builders through the full stack with a calm, practical approach.", Rating: 4.9, Reviews: 19, HourlyRate: 20000, Currency: "NGN", Status: "active", Timezone: "Africa/Lagos"},
+	{ID: "m-4", Name: "Kwesi Boateng", Role: "DevOps Engineer", Focus: "Cloud, CI/CD, reliability", Stack: []string{"DevOps"}, Rank: "S", Accent: "green", Bio: "Makes deployment feel boring—in the best way. Strong on fundamentals.", Rating: 4.7, Reviews: 12, HourlyRate: 16000, Currency: "NGN", Status: "active", Timezone: "Africa/Accra"},
 }
 
 var ranks = []Rank{
-	{Rank: "S", Label: "Top performer", Note: "Builds, leads, and ships at a professional standard.", Order: 6},
-	{Rank: "A", Label: "Advanced", Note: "Solves hard problems independently and mentors others.", Order: 5},
-	{Rank: "B", Label: "Proficient", Note: "Comfortable with real projects and core systems.", Order: 4},
+	{Rank: "S", Label: "Elite / Top performer", Note: "Builds, leads, and ships at a professional standard. Can be promoted to mentor (stack-scoped).", Order: 6},
+	{Rank: "A", Label: "Advanced", Note: "Solves hard problems independently and mentors others. Promotion by Mastery Director only.", Order: 5},
+	{Rank: "B", Label: "Proficient", Note: "Comfortable with real projects and core systems. Can book peer/1:1 mentoring.", Order: 4},
 	{Rank: "C", Label: "Intermediate", Note: "Understands the fundamentals and builds with guidance.", Order: 3},
-	{Rank: "D", Label: "Beginner+", Note: "Knows the basics and is building consistency.", Order: 2},
-	{Rank: "E", Label: "New learner", Note: "Starting the path with foundations and good habits.", Order: 1},
+	{Rank: "D", Label: "Beginner+", Note: "Knows the basics and is building consistency. Mentor AI access unlocked.", Order: 2},
+	{Rank: "E", Label: "New learner", Note: "Starting the path with foundations and good habits. No Mentor AI access yet.", Order: 1},
+}
+
+var courses = []Course{
+	{ID: "c-react-fund", Slug: "react-fundamentals", Title: "React Fundamentals", Description: "Components, props, state, and building real UIs the right way.", Summary: "Components, props, state, and building real UIs the right way.", Stack: "Frontend", Rank: "D", Price: 0, Lessons: 18, Duration: "6 hours", Outcomes: []string{"Build reusable components", "Manage state with confidence", "Ship a small React app"}, Status: "published"},
+	{ID: "c-node-api", Slug: "node-api-design", Title: "Node.js API Design", Description: "Design clean REST APIs with auth, validation, and tests.", Summary: "Design clean REST APIs with auth, validation, and tests.", Stack: "Backend", Rank: "C", Price: 15000, Lessons: 24, Duration: "9 hours", Outcomes: []string{"Design REST endpoints", "Add auth & validation", "Test and document your API"}, Status: "published"},
+	{ID: "c-fullstack-cap", Slug: "fullstack-capstone", Title: "Fullstack Capstone", Description: "Plan and ship a real product end to end with mentor reviews.", Summary: "Plan and ship a real product end to end with mentor reviews.", Stack: "Fullstack", Rank: "B", Price: 25000, Lessons: 12, Duration: "8 weeks", Outcomes: []string{"Scope a real product", "Build frontend + backend", "Deploy and present it"}, Status: "published"},
+	{ID: "c-devops-intro", Slug: "devops-foundations", Title: "DevOps Foundations", Description: "Linux, containers, CI/CD, and reliable deploys.", Summary: "Linux, containers, CI/CD, and reliable deploys.", Stack: "DevOps", Rank: "C", Price: 15000, Lessons: 20, Duration: "7 hours", Outcomes: []string{"Use Linux confidently", "Build CI pipelines", "Deploy with containers"}, Status: "published"},
+}
+
+var sessions = []Session{
+	{ID: "s-1", MentorID: "m-1", MentorName: "Amara Osei", LearnerName: "Learner", Stack: "Frontend", Topic: "React component structure review", ScheduledAt: time.Now().Add(24 * time.Hour).Format(time.RFC3339), DurationMin: 30, Status: "confirmed", Amount: 7500, Currency: "NGN"},
+	{ID: "s-2", MentorID: "m-2", MentorName: "Daniel Mensah", LearnerName: "Learner", Stack: "Backend", Topic: "API design feedback", ScheduledAt: time.Now().Add(-48 * time.Hour).Format(time.RFC3339), DurationMin: 45, Status: "completed", Amount: 13500, Currency: "NGN"},
+	{ID: "s-3", MentorID: "m-3", MentorName: "Lina Park", LearnerName: "Learner", Stack: "Fullstack", Topic: "Capstone scope planning", ScheduledAt: time.Now().Add(72 * time.Hour).Format(time.RFC3339), DurationMin: 30, Status: "pending_payment", Amount: 10000, Currency: "NGN"},
 }
 
 var enrollments = []Enrollment{
-	{ID: "enr-1", UserID: "demo-learner", TrackSlug: "frontend-engineering", Rank: "C", Progress: 62, Status: "active", CreatedAt: time.Now().AddDate(0, -2, 0)},
+	{ID: "enr-1", UserID: "me", TrackSlug: "frontend-engineering", Rank: "C", Progress: 62, Status: "active", CreatedAt: time.Now().AddDate(0, -2, 0)},
 }
 
 func withCORS(next http.HandlerFunc) http.HandlerFunc {
@@ -146,6 +195,56 @@ func main() {
 
 	mux.HandleFunc("/api/v1/mentors", withCORS(func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"items": mentors, "count": len(mentors)})
+	}))
+
+	mux.HandleFunc("/api/v1/mentors/", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/mentors/")
+		for _, m := range mentors {
+			if m.ID == id {
+				writeJSON(w, http.StatusOK, m)
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "mentor not found"})
+	}))
+
+	mux.HandleFunc("/api/v1/courses", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]any{"items": courses, "count": len(courses)})
+	}))
+
+	mux.HandleFunc("/api/v1/courses/", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/courses/")
+		for _, c := range courses {
+			if c.ID == id || c.Slug == id {
+				writeJSON(w, http.StatusOK, c)
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "course not found"})
+	}))
+
+	mux.HandleFunc("/api/v1/sessions", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]any{"items": sessions, "count": len(sessions)})
+	}))
+
+	mux.HandleFunc("/api/v1/sessions/", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/sessions/")
+		for _, sess := range sessions {
+			if sess.ID == id {
+				writeJSON(w, http.StatusOK, sess)
+				return
+			}
+		}
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "session not found"})
+	}))
+
+	mux.HandleFunc("/api/v1/admin/mentor-applications", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		// Real applications come from Supabase; this endpoint returns empty when none are stored server-side.
+		writeJSON(w, http.StatusOK, map[string]any{"items": []any{}, "count": 0})
+	}))
+
+	mux.HandleFunc("/api/v1/admin/payouts", withCORS(func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]any{"items": []any{}, "count": 0})
 	}))
 
 	mux.HandleFunc("/api/v1/ranks", withCORS(func(w http.ResponseWriter, r *http.Request) {

@@ -1,26 +1,20 @@
 import { PageHead, RankPill } from "../../../../components/ui";
-const rows = [
-  { learner:"Ama Serwaa", stack:"Frontend", current:"C" as const, requested:"B" as const, actor:"Tutor", allowed:true },
-  { learner:"Kofi T.", stack:"Backend", current:"B" as const, requested:"A" as const, actor:"Tutor", allowed:false },
-  { learner:"Lina Park", stack:"Fullstack", current:"A" as const, requested:"S" as const, actor:"MD", allowed:true },
-];
-export default function RanksAdmin() {
+import { getRanks } from "../../../../lib/api";
+export const dynamic = "force-dynamic";
+const order = ["E","D","C","B","A","S"];
+export default async function AdminRanks() {
+  const ranks = await getRanks();
   return (
     <div>
-      <PageHead eyebrow="Rank management" title="Rank promotions & audit." lead="Tutors can promote up to B only. Promotions to A and S require MD, ELITES. All changes are logged to rank_history." />
-      <div className="panel">
-        <div className="table-wrap"><table className="table">
-          <thead><tr><th>Learner</th><th>Stack</th><th>Current</th><th>Requested</th><th>Actor</th><th>Rule</th><th>Action</th></tr></thead>
-          <tbody>{rows.map((r,i)=>(
-            <tr key={i}>
-              <td className="t-strong">{r.learner}</td><td>{r.stack}</td><td><RankPill rank={r.current} /></td><td><RankPill rank={r.requested} /></td><td>{r.actor}</td>
-              <td>{r.allowed ? <span style={{color:"#157a42", fontWeight:700}}>Allowed</span> : <span style={{color:"#A05A2C", fontWeight:700}}>Blocked (MD required)</span>}</td>
-              <td><button className="btn btn-primary btn-sm" type="button" style={{background: r.allowed?"var(--admin)":"#9CA8A2"}} disabled={!r.allowed}>Approve</button></td>
-            </tr>
-          ))}</tbody>
-        </table></div>
-      </div>
-      <p className="help" style={{marginTop:12}}>Backend rule: rejects promotions to A/S when actor is tutor (403). MD-only for A/S.</p>
+      <PageHead eyebrow="Admin · Ranks" title="Rank oversight." lead="Tutors promote up to B only. A and S require Mastery Director approval. Rank S is the only rank eligible for mentor promotion (stack-scoped)." />
+      <div className="panel"><div className="table-wrap">
+        <table className="table"><thead><tr><th>Rank</th><th>Label</th><th>Rule</th></tr></thead><tbody>
+          {order.map(r => { const m:any = (ranks as any[]).find((x:any)=>x.rank===r); return (
+            <tr key={r}><td><RankPill rank={r as any} /></td><td className="t-strong">{m?.label || r}</td><td style={{fontSize:13,color:"var(--ink-muted)"}}>{m?.note || ""}</td></tr>
+          );})}
+        </tbody></table>
+      </div></div>
+      <p className="form-note" style={{marginTop:12}}>Promotion authority: E→D auto · D→C tutor · C→B tutor · B→A Mastery Director · A→S Mastery Director. Mentor eligibility: <strong>Rank S only</strong>.</p>
     </div>
   );
 }

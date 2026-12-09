@@ -250,6 +250,9 @@ importers:
       '@elverse/shared-api':
         specifier: workspace:*
         version: link:../../../packages/shared-api
+      '@elverse/shared-supabase':
+        specifier: workspace:*
+        version: link:../../../packages/shared-supabase
       '@elverse/shared-types':
         specifier: workspace:*
         version: link:../../../packages/shared-types

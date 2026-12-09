@@ -1,28 +1,21 @@
+import { LiveRefresh } from "../../../components/live-refresh";
 import { AppShell } from "../../../components/app-shell";
-import { currentAdmin } from "../../../lib/demo";
+
+const groups = [
+  { label: "Elites admin", items: [
+    { href: "/admin/elites", label: "Overview" },
+    { href: "/admin/elites/mentor-applications", label: "Mentor applications" },
+    { href: "/admin/elites/mentors", label: "Mentors" },
+    { href: "/admin/elites/sessions", label: "Sessions" },
+  ]},
+  { label: "Governance", items: [
+    { href: "/admin/elites/ranks", label: "Rank oversight" },
+    { href: "/admin/elites/promotions", label: "Promotions" },
+    { href: "/admin/elites/payouts", label: "Payouts" },
+  ]},
+];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <AppShell
-      brand="Admin · ELITES"
-      brandHref="/admin/elites"
-      accent="purple"
-      user={{ name: currentAdmin.name, meta: "Supervision & operations" }}
-      groups={[
-        { label: "ELITES Admin", items: [
-          { href: "/admin/elites", label: "Overview" },
-          { href: "/admin/elites/mentor-applications", label: "Mentor applications" },
-          { href: "/admin/elites/mentors", label: "Mentors" },
-          { href: "/admin/elites/ranks", label: "Rank management" },
-        ]},
-        { label: "Operations", items: [
-          { href: "/admin/elites/sessions", label: "Sessions" },
-          { href: "/admin/elites/payouts", label: "Payouts" },
-          { href: "/admin/elites/promotions", label: "S → Mentor pipeline" },
-        ]},
-      ]}
-    >
-      {children}
-    </AppShell>
-  );
+  const user = { name: "Admin", meta: "Mastery Director" };
+  return <AppShell brand="Admin" brandHref="/admin/elites" groups={groups} accent="purple" user={user}><LiveRefresh intervalMs={8000} />{children}</AppShell>;
 }

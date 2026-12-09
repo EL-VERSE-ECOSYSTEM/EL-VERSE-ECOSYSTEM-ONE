@@ -1,15 +1,17 @@
-import { PageHead, RankPill, StatusPill } from "../../../../components/ui";
-import { mentors } from "../../../../lib/catalog";
-export default function MentorsAdmin() {
+import { PageHead, RankPill } from "../../../../components/ui";
+import { getMentors } from "../../../../lib/api";
+export const dynamic = "force-dynamic";
+export default async function AdminMentors() {
+  const mentors = await getMentors();
   return (
     <div>
-      <PageHead eyebrow="Mentors" title="Mentor roster." lead="Active mentors are Rank S and verified per stack. You can suspend or revoke access." />
-      <div className="panel"><div className="table-wrap"><table className="table">
-        <thead><tr><th>Mentor</th><th>Stacks</th><th>Rank</th><th>Rating</th><th>Rate</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>{mentors.map(m => (
-          <tr key={m.id}><td className="t-strong">{m.name}<div style={{fontSize:12,color:"var(--ink-faint)",fontWeight:500}}>{m.role}</div></td><td>{m.stack.join(", ")}</td><td><RankPill rank={m.rank} /></td><td>{m.rating} ({m.reviews})</td><td>₦{m.hourlyRate.toLocaleString()}</td><td><StatusPill status={m.status} /></td><td><button className="btn btn-soft btn-sm" type="button">Suspend</button></td></tr>
-        ))}</tbody>
-      </table></div></div>
+      <PageHead eyebrow="Admin · Mentors" title="Mentors." lead="Mentors are Rank S learners promoted per stack. Data loads from backend/Supabase." />
+      <div className="panel"><div className="table-wrap">
+        {mentors.length === 0 ? <div className="empty"><p className="empty-title">No mentors</p><p className="empty-text">Approved Rank S mentors will appear here.</p></div> :
+        <table className="table"><thead><tr><th>Name</th><th>Stack</th><th>Rank</th><th>Rate</th><th>Status</th></tr></thead><tbody>
+          {mentors.map(m => <tr key={m.id}><td className="t-strong">{m.name}<div style={{fontSize:12,color:"var(--ink-faint)",fontWeight:500}}>{m.role}</div></td><td>{(m.stack||[]).join(", ") || m.focus || "—"}</td><td><RankPill rank={(m.rank||"S") as any} /></td><td>{m.hourly_rate?`₦${Number(m.hourly_rate).toLocaleString()}/hr`:"—"}</td><td>{m.status||"active"}</td></tr>)}
+        </tbody></table>}
+      </div></div>
     </div>
   );
 }

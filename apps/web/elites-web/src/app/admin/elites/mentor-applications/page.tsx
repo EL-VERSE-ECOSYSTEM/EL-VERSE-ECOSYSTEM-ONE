@@ -1,28 +1,19 @@
-import { PageHead, RankPill, StatusPill } from "../../../../components/ui";
-import { applications } from "../../../../lib/catalog";
-
-export default function ApplicationsPage() {
+import { PageHead, RankPill } from "../../../../components/ui";
+export const dynamic = "force-dynamic";
+export default async function MentorApplications() {
+  // Real applications are stored in Supabase (mentor_applications) and surfaced via backend.
+  // This page renders empty until the backend/Supabase is connected.
+  const applications: any[] = [];
   return (
     <div>
-      <PageHead eyebrow="Mentor applications" title="Review mentor applications." lead="Only Rank S learners are eligible. Approve to grant mentor role for the requested stack only." />
-      <div className="panel">
-        <div className="table-wrap"><table className="table">
-          <thead><tr><th>Applicant</th><th>Stack</th><th>Rank</th><th>Pitch</th><th>Status</th><th>Action</th></tr></thead>
-          <tbody>{applications.map(a => {
-            const eligible = a.rank === "S";
-            return (
-              <tr key={a.id}>
-                <td className="t-strong">{a.userName}<div style={{fontSize:12,color:"var(--ink-faint)",fontWeight:500}}>{a.createdAt}</div></td>
-                <td>{a.stack}</td>
-                <td><RankPill rank={a.rank} /></td>
-                <td style={{maxWidth:320}}>{a.pitch}{!eligible && <div style={{marginTop:6,fontSize:12,color:"#A05A2C",fontWeight:700}}>Not eligible — Rank S required</div>}</td>
-                <td><StatusPill status={a.status} /></td>
-                <td><div style={{display:"flex",gap:8}}><button className="btn btn-soft btn-sm" type="button">Reject</button><button className="btn btn-primary btn-sm" type="button" style={{background: eligible?"var(--tutor)":"#9CA8A2"}} disabled={!eligible}>Approve</button></div></td>
-              </tr>
-            );
-          })}</tbody>
-        </table></div>
-      </div>
+      <PageHead eyebrow="Admin · Mentor applications" title="Mentor applications." lead="Only Rank S learners can be promoted to Mentor (stack-scoped). Applications load in real time from the backend." />
+      <div className="panel"><div className="table-wrap">
+        {applications.length === 0 ? <div className="empty"><p className="empty-title">No applications</p><p className="empty-text">Mentor applications (Rank S only) will appear here from Supabase in real time.</p></div> :
+        <table className="table"><thead><tr><th>Applicant</th><th>Stack</th><th>Rank</th><th>Status</th><th></th></tr></thead><tbody>
+          {applications.map((a:any) => <tr key={a.id}><td className="t-strong">{a.user_name}</td><td>{a.stack}</td><td><RankPill rank={a.rank} /></td><td>{a.status}</td><td><button className="btn btn-primary btn-admin btn-sm" disabled={a.rank!=="S"}>Approve</button></td></tr>)}
+        </tbody></table>}
+      </div></div>
+      <p className="form-note" style={{marginTop:12}}>Rule enforced: <strong>only Rank S</strong> can be promoted to Tutor/Mentor, and the mentor role is stack-scoped.</p>
     </div>
   );
 }

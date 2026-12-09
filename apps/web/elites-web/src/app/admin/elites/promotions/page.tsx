@@ -1,17 +1,9 @@
-import { PageHead, RankPill } from "../../../../components/ui";
-const eligible = [
-  { name:"Lina Park", stack:"Fullstack", rank:"S" as const, projects:4, peer:4.8 },
-  { name:"Amara Osei", stack:"Frontend", rank:"S" as const, projects:6, peer:4.9 },
-];
-export default function PromotionsPipeline() {
+import { PageHead } from "../../../../components/ui";
+export default function AdminPromotions() {
   return (
     <div>
-      <PageHead eyebrow="S → Mentor pipeline" title="Eligible for mentor promotion." lead="Only Rank S learners are eligible to become mentors. MD reviews portfolio + teaching sample, then approves per stack." />
-      <div className="panel"><div className="table-wrap"><table className="table">
-        <thead><tr><th>Learner</th><th>Stack</th><th>Rank</th><th>Paid projects</th><th>Peer score</th><th>Action</th></tr></thead>
-        <tbody>{eligible.map((e,i)=>(<tr key={i}><td className="t-strong">{e.name}</td><td>{e.stack}</td><td><RankPill rank={e.rank} /></td><td>{e.projects}</td><td>{e.peer}</td><td><button className="btn btn-primary btn-sm" type="button" style={{background:"var(--admin)"}}>Nominate / Review</button></td></tr>))}</tbody>
-      </table></div></div>
-      <p className="help" style={{marginTop:12}}>Rule: backend rejects mentor applications when rank ≠ S. Mentor role is granted per stack and suspended if rank drops below S.</p>
+      <PageHead eyebrow="Admin · Promotions" title="Rank promotions." lead="Review and approve rank promotions. A/S require Mastery Director. Only Rank S may be promoted to Mentor." />
+      <div className="panel"><div className="empty"><p className="empty-title">No pending promotions</p><p className="empty-text">Promotion requests load from the backend in real time.</p></div></div>
     </div>
   );
 }

@@ -1,21 +1,21 @@
 import { notFound } from "next/navigation";
 import { PageHead, StatusPill } from "../../../../components/ui";
-import { sessions } from "../../../../lib/catalog";
+import { getSession } from "../../../../lib/api";
+
+export const dynamic = "force-dynamic";
 
 export default async function SessionRoom({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = sessions.find(x => x.id === id);
+  const s = await getSession(id);
   if (!s) return notFound();
   return (
     <div>
-      <PageHead eyebrow="Session room" title={s.topic} lead={`With ${s.mentorName} · ${new Date(s.scheduledAt).toLocaleString()} · ${s.durationMin} minutes`} actions={<StatusPill status={s.status} />} />
+      <PageHead eyebrow="Session room" title={s.topic} lead={`With ${s.mentor_name || "mentor"} · ${s.scheduled_at ? new Date(s.scheduled_at).toLocaleString() : ""} · ${s.duration_min} minutes`} actions={<StatusPill status={s.status} />} />
       <div className="two-col" style={{gridTemplateColumns:"minmax(0,1.1fr) minmax(0,.9fr)"}}>
         <div className="panel panel-pad">
           <p className="dash-card-label">Session chat</p>
           <div className="chat-messages" style={{minHeight:320, border:"1px solid var(--line)", borderRadius:12, marginBottom:14}}>
-            <div className="msg msg-bot"><p className="msg-bot-name">System</p><p>Session created. Payment confirmed sessions can start at the scheduled time.</p></div>
-            <div className="msg msg-user"><p>Hi! I want feedback on my component structure.</p></div>
-            <div className="msg msg-bot"><p className="msg-bot-name">{s.mentorName}</p><p>Great—share your repo or paste the component and we’ll walk through it.</p></div>
+            <div className="msg msg-bot"><p className="msg-bot-name">System</p><p>Session loaded from backend. Real-time messages appear here via Supabase Realtime.</p></div>
           </div>
           <div className="chat-compose" style={{padding:0, border:0}}>
             <input className="chat-input" placeholder="Type a message..." />
@@ -26,10 +26,10 @@ export default async function SessionRoom({ params }: { params: Promise<{ id: st
           <div className="panel panel-pad">
             <p className="dash-card-label">Session details</p>
             <div className="panel-rows">
-              <div className="panel-row"><span className="panel-row-label">Mentor</span><span className="panel-row-value">{s.mentorName}</span></div>
-              <div className="panel-row"><span className="panel-row-label">Learner</span><span className="panel-row-value">{s.learnerName}</span></div>
-              <div className="panel-row"><span className="panel-row-label">Stack</span><span className="panel-row-value">{s.stack}</span></div>
-              <div className="panel-row"><span className="panel-row-label">Amount</span><span className="panel-row-value">₦{s.amount.toLocaleString()}</span></div>
+              <div className="panel-row"><span className="panel-row-label">Mentor</span><span className="panel-row-value">{s.mentor_name || "—"}</span></div>
+              <div className="panel-row"><span className="panel-row-label">Learner</span><span className="panel-row-value">{s.learner_name || "—"}</span></div>
+              <div className="panel-row"><span className="panel-row-label">Stack</span><span className="panel-row-value">{s.stack || "—"}</span></div>
+              <div className="panel-row"><span className="panel-row-label">Amount</span><span className="panel-row-value">{s.amount != null ? `₦${Number(s.amount).toLocaleString()}` : "—"}</span></div>
               <div className="panel-row"><span className="panel-row-label">Meeting</span><span className="panel-row-value">Link available when live</span></div>
             </div>
           </div>

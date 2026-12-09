@@ -1,25 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHead, RankPill, StatusPill } from "../../../../components/ui";
-import { mentors } from "../../../../lib/catalog";
+import { getMentor } from "../../../../lib/api";
+
+export const dynamic = "force-dynamic";
 
 export default async function MentorProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const m = mentors.find(x => x.id === id);
+  const m = await getMentor(id);
   if (!m) return notFound();
+  const stacks = m.stack && m.stack.length ? m.stack : [];
   return (
     <div>
-      <PageHead eyebrow="Mentor profile" title={m.name} lead={m.bio} actions={<RankPill rank={m.rank} />} />
+      <PageHead eyebrow="Mentor profile" title={m.name} lead={m.bio || ""} actions={m.rank ? <RankPill rank={m.rank as any} /> : undefined} />
       <div className="two-col">
         <div className="panel panel-pad">
           <p className="dash-card-label">About</p>
           <div className="panel-rows">
-            <div className="panel-row"><span className="panel-row-label">Role</span><span className="panel-row-value">{m.role}</span></div>
-            <div className="panel-row"><span className="panel-row-label">Stacks</span><span className="panel-row-value">{m.stack.join(", ")}</span></div>
-            <div className="panel-row"><span className="panel-row-label">Rating</span><span className="panel-row-value">{m.rating} / 5 ({m.reviews} reviews)</span></div>
-            <div className="panel-row"><span className="panel-row-label">Rate</span><span className="panel-row-value">₦{m.hourlyRate.toLocaleString()} / hour</span></div>
-            <div className="panel-row"><span className="panel-row-label">Timezone</span><span className="panel-row-value">{m.timezone}</span></div>
-            <div className="panel-row"><span className="panel-row-label">Status</span><span className="panel-row-value"><StatusPill status={m.status} /></span></div>
+            <div className="panel-row"><span className="panel-row-label">Role</span><span className="panel-row-value">{m.role || "Mentor"}</span></div>
+            <div className="panel-row"><span className="panel-row-label">Stacks</span><span className="panel-row-value">{stacks.length ? stacks.join(", ") : "—"}</span></div>
+            <div className="panel-row"><span className="panel-row-label">Rating</span><span className="panel-row-value">{m.rating != null ? `${m.rating} / 5 (${m.reviews || 0} reviews)` : "—"}</span></div>
+            <div className="panel-row"><span className="panel-row-label">Rate</span><span className="panel-row-value">{m.hourly_rate != null ? `₦${Number(m.hourly_rate).toLocaleString()} / hour` : "—"}</span></div>
+            <div className="panel-row"><span className="panel-row-label">Timezone</span><span className="panel-row-value">{m.timezone || "—"}</span></div>
+            <div className="panel-row"><span className="panel-row-label">Status</span><span className="panel-row-value">{m.status ? <StatusPill status={m.status} /> : "—"}</span></div>
           </div>
         </div>
         <div className="panel panel-pad">
