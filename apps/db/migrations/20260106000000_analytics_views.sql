@@ -44,7 +44,7 @@ SELECT
   now() AS snapshot_at,
   (SELECT COUNT(*) FROM profiles WHERE last_active_at > now() - interval '1 hour') AS active_users_1h,
   (SELECT COUNT(*) FROM support_tickets WHERE status = 'open') AS open_tickets,
-  (SELECT COUNT(*) FROM moderation_queue WHERE status = 'pending') AS pending_moderation,
+  0::bigint AS pending_moderation, -- moderation_queue is not installed in this database schema
   (SELECT COALESCE(SUM(amount), 0) FROM transactions
    WHERE status = 'success' AND created_at > now() - interval '24 hours') AS revenue_24h,
   (SELECT COUNT(*) FROM jobs WHERE status = 'in_progress') AS active_projects

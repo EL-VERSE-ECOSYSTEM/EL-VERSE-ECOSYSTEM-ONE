@@ -242,50 +242,81 @@ DO $$ DECLARE t text; BEGIN
   END LOOP;
 END $$;
 
+DROP POLICY IF EXISTS elites_courses_public_read ON public.elites_courses;
 CREATE POLICY elites_courses_public_read ON public.elites_courses FOR SELECT TO anon,authenticated USING(status='published' AND (tutor_id IS NULL OR EXISTS(
   SELECT 1 FROM public.user_roles r WHERE r.user_id=tutor_id AND r.arm='elites' AND r.role='tutor' AND r.status='active')));
+DROP POLICY IF EXISTS elites_courses_arm_read ON public.elites_courses;
 CREATE POLICY elites_courses_arm_read ON public.elites_courses FOR SELECT TO authenticated USING(
   tutor_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_modules_catalog_read ON public.elites_modules;
 CREATE POLICY elites_modules_catalog_read ON public.elites_modules FOR SELECT TO anon,authenticated USING(EXISTS(
   SELECT 1 FROM public.elites_courses c WHERE c.id=course_id AND (c.status='published' OR c.tutor_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'))));
+DROP POLICY IF EXISTS elites_lessons_catalog_read ON public.elites_lessons;
 CREATE POLICY elites_lessons_catalog_read ON public.elites_lessons FOR SELECT TO anon,authenticated USING(is_free AND EXISTS(
   SELECT 1 FROM public.elites_modules m JOIN public.elites_courses c ON c.id=m.course_id
   WHERE m.id=module_id AND (c.status='published' OR c.tutor_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'))));
+DROP POLICY IF EXISTS elites_enrollments_owner_read ON public.elites_enrollments;
 CREATE POLICY elites_enrollments_owner_read ON public.elites_enrollments FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_lesson_progress_owner_read ON public.elites_lesson_progress;
 CREATE POLICY elites_lesson_progress_owner_read ON public.elites_lesson_progress FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_submissions_owner_read ON public.elites_submissions;
 CREATE POLICY elites_submissions_owner_read ON public.elites_submissions FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites') OR EXISTS(SELECT 1 FROM public.elites_courses c JOIN public.elites_modules m ON m.course_id=c.id WHERE m.id=(SELECT module_id FROM public.elites_assignments WHERE id=assignment_id) AND c.tutor_id=(SELECT auth.uid())));
+DROP POLICY IF EXISTS elites_certificates_owner_read ON public.elites_certificates;
 CREATE POLICY elites_certificates_owner_read ON public.elites_certificates FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_rank_history_owner_read ON public.elites_rank_history;
 CREATE POLICY elites_rank_history_owner_read ON public.elites_rank_history FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_applications_owner_read ON public.elites_mentor_applications;
 CREATE POLICY elites_applications_owner_read ON public.elites_mentor_applications FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_mentor_public_read ON public.elites_mentor_profiles;
 CREATE POLICY elites_mentor_public_read ON public.elites_mentor_profiles FOR SELECT TO anon,authenticated USING(status='active');
+DROP POLICY IF EXISTS elites_mentor_stacks_public_read ON public.elites_mentor_stacks;
 CREATE POLICY elites_mentor_stacks_public_read ON public.elites_mentor_stacks FOR SELECT TO anon,authenticated USING(verified AND EXISTS(
   SELECT 1 FROM public.elites_mentor_profiles m WHERE m.user_id=mentor_id AND m.status='active'));
+DROP POLICY IF EXISTS elites_mentor_availability_public_read ON public.elites_mentor_availability;
 CREATE POLICY elites_mentor_availability_public_read ON public.elites_mentor_availability FOR SELECT TO anon,authenticated USING(active AND EXISTS(SELECT 1 FROM public.elites_mentor_profiles m WHERE m.user_id=mentor_id AND m.status='active'));
+DROP POLICY IF EXISTS elites_sessions_participant_read ON public.elites_mentorship_sessions;
 CREATE POLICY elites_sessions_participant_read ON public.elites_mentorship_sessions FOR SELECT TO authenticated USING(learner_id=(SELECT auth.uid()) OR mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
+DROP POLICY IF EXISTS elites_payout_owner_read ON public.elites_payouts;
 CREATE POLICY elites_payout_owner_read ON public.elites_payouts FOR SELECT TO authenticated USING(tutor_id=(SELECT auth.uid()) OR public.is_arm_admin('elites'));
 
+DROP POLICY IF EXISTS elaccess_internships_public_read ON public.elaccess_internships;
 CREATE POLICY elaccess_internships_public_read ON public.elaccess_internships FOR SELECT TO anon,authenticated USING(status='open' AND EXISTS(
   SELECT 1 FROM public.user_roles r WHERE r.user_id=company_id AND r.arm='elaccess' AND r.role='company' AND r.status='active'));
+DROP POLICY IF EXISTS elaccess_internships_company_read ON public.elaccess_internships;
 CREATE POLICY elaccess_internships_company_read ON public.elaccess_internships FOR SELECT TO authenticated USING(company_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_documents_owner_read ON public.elaccess_documents;
 CREATE POLICY elaccess_documents_owner_read ON public.elaccess_documents FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_company_profile_private_read ON public.elaccess_company_profiles;
 CREATE POLICY elaccess_company_profile_private_read ON public.elaccess_company_profiles FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_company_profile_public_read ON public.elaccess_company_profiles;
 CREATE POLICY elaccess_company_profile_public_read ON public.elaccess_company_profiles FOR SELECT TO anon,authenticated USING(verified AND EXISTS(
   SELECT 1 FROM public.user_roles r WHERE r.user_id=user_id AND r.arm='elaccess' AND r.role='company' AND r.status='active'));
+DROP POLICY IF EXISTS elaccess_applications_participant_read ON public.elaccess_applications;
 CREATE POLICY elaccess_applications_participant_read ON public.elaccess_applications FOR SELECT TO authenticated USING(
   intern_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess') OR EXISTS(SELECT 1 FROM public.elaccess_internships i WHERE i.id=internship_id AND i.company_id=(SELECT auth.uid())));
+DROP POLICY IF EXISTS elaccess_interviews_participant_read ON public.elaccess_interviews;
 CREATE POLICY elaccess_interviews_participant_read ON public.elaccess_interviews FOR SELECT TO authenticated USING(EXISTS(
   SELECT 1 FROM public.elaccess_applications a JOIN public.elaccess_internships i ON i.id=a.internship_id
   WHERE a.id=application_id AND (a.intern_id=(SELECT auth.uid()) OR i.company_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_offers_participant_read ON public.elaccess_offers;
 CREATE POLICY elaccess_offers_participant_read ON public.elaccess_offers FOR SELECT TO authenticated USING(EXISTS(
   SELECT 1 FROM public.elaccess_applications a JOIN public.elaccess_internships i ON i.id=a.internship_id
   WHERE a.id=application_id AND (a.intern_id=(SELECT auth.uid()) OR i.company_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_placements_participant_read ON public.elaccess_placements;
 CREATE POLICY elaccess_placements_participant_read ON public.elaccess_placements FOR SELECT TO authenticated USING(intern_id=(SELECT auth.uid()) OR company_id=(SELECT auth.uid()) OR mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_tasks_participant_read ON public.elaccess_tasks;
 CREATE POLICY elaccess_tasks_participant_read ON public.elaccess_tasks FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.elaccess_placements p WHERE p.id=placement_id AND (p.intern_id=(SELECT auth.uid()) OR p.company_id=(SELECT auth.uid()) OR p.mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_submissions_participant_read ON public.elaccess_task_submissions;
 CREATE POLICY elaccess_submissions_participant_read ON public.elaccess_task_submissions FOR SELECT TO authenticated USING(intern_id=(SELECT auth.uid()) OR EXISTS(SELECT 1 FROM public.elaccess_tasks t JOIN public.elaccess_placements p ON p.id=t.placement_id WHERE t.id=task_id AND (p.company_id=(SELECT auth.uid()) OR p.mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_hours_participant_read ON public.elaccess_hours;
 CREATE POLICY elaccess_hours_participant_read ON public.elaccess_hours FOR SELECT TO authenticated USING(intern_id=(SELECT auth.uid()) OR EXISTS(SELECT 1 FROM public.elaccess_placements p WHERE p.id=placement_id AND (p.company_id=(SELECT auth.uid()) OR p.mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_feedback_participant_read ON public.elaccess_feedback;
 CREATE POLICY elaccess_feedback_participant_read ON public.elaccess_feedback FOR SELECT TO authenticated USING(author_id=(SELECT auth.uid()) OR EXISTS(SELECT 1 FROM public.elaccess_placements p WHERE p.id=placement_id AND (p.intern_id=(SELECT auth.uid()) OR p.company_id=(SELECT auth.uid()) OR p.mentor_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'))));
+DROP POLICY IF EXISTS elaccess_certificates_owner_read ON public.elaccess_certificates;
 CREATE POLICY elaccess_certificates_owner_read ON public.elaccess_certificates FOR SELECT TO authenticated USING(intern_id=(SELECT auth.uid()) OR company_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_subscriptions_owner_read ON public.elaccess_subscriptions;
 CREATE POLICY elaccess_subscriptions_owner_read ON public.elaccess_subscriptions FOR SELECT TO authenticated USING(company_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
+DROP POLICY IF EXISTS elaccess_premium_owner_read ON public.elaccess_premium_verifications;
 CREATE POLICY elaccess_premium_owner_read ON public.elaccess_premium_verifications FOR SELECT TO authenticated USING(intern_id=(SELECT auth.uid()) OR public.is_arm_admin('elaccess'));
 
 CREATE OR REPLACE FUNCTION public.elites_rank_history_broadcast() RETURNS trigger
