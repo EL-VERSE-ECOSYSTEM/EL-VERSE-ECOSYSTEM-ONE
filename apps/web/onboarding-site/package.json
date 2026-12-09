@@ -15,6 +15,7 @@
     "@elverse/shared-ui": "workspace:*",
     "@elverse/shared-types": "workspace:*",
     "@elverse/shared-api": "workspace:*",
-    "@elverse/shared-supabase": "workspace:*"
+    "@elverse/shared-supabase": "workspace:*",
+    "@elverse/pwa": "workspace:*"
   }
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { ThemeToggle } from '@elverse/shared-ui';
 import './globals.css';
+import { PwaClient } from '@elverse/pwa';
 
 export const metadata: Metadata = {
   title: {
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <ThemeToggle />
+              <PwaClient appName="EL VERSE Onboarding" installDisabled={false} />
       </body>
     </html>
   );

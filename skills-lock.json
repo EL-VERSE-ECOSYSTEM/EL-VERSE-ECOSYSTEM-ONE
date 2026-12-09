@@ -1,5 +1,26 @@
 {
   "skills": {
+    "accessibility-as-code": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "620135253b28bac2b85d21b8b5838641d8c97d2a38345ec7cddfdce765068114",
+      "skillPath": "skills/accessibility-as-code/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "adaptive-layout": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "1f8ee5e7d66ecaee10042eb46df66e249ee25b1371ddb6ae9997d894d3904197",
+      "skillPath": "skills/adaptive-layout/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "ads-and-iap-monetization": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "fe8440d84ffc55a3b7a5c8ba0406757b6ca9ab9a573dc92b721dd87707944c3c",
+      "skillPath": "skills/ads-and-iap-monetization/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "agent-owasp-compliance": {
       "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
       "computedHash": "fb9af4753613df63aa7507c85ee62dcaf9781b048a64a2f9e57d8a6cd8b8d5c6",
@@ -7,109 +28,172 @@
       "source": "github/awesome-copilot",
       "sourceType": "github"
     },
+    "app-startup-and-bootstrap": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "d2cbe15a22229f9e48358fc4eec4959590383d5524febb43afa1bf4b8bcf360c",
+      "skillPath": "skills/app-startup-and-bootstrap/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "ci-pipeline-and-gates": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "13dae092d42a948bc6e23c33dda029218ef7bb6175b101b14ed1f13a94ebfc36",
+      "skillPath": "skills/ci-pipeline-and-gates/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "codegen-and-toolchain": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "f1ffa01f654061754b79823758d2e31ff861ecb127031552766e600e1904c924",
+      "skillPath": "skills/codegen-and-toolchain/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "custom-canvas-and-gestures": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "261305ab6cec9e8fbc47470b8277bc36ffbf8d89307978b8aed5ac5b6a0758f3",
+      "skillPath": "skills/custom-canvas-and-gestures/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "dart-add-unit-test": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "3679f62a634142d81a9f5754eae20356d5fc471e5957e35e18239801bf7a471c",
       "skillPath": "skills/dart-add-unit-test/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-build-cli-app": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "ee4104b5cbc46dc60189df9b5109a7357f06ee85c322a76637f5c6d1040a52cd",
       "skillPath": "skills/dart-build-cli-app/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-collect-coverage": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "eb267ddc4ae062e7b6f480a6c7d8208cc3a7c77ba4fde28d63e85d355cf0697d",
       "skillPath": "skills/dart-collect-coverage/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-fix-runtime-errors": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "af09db2bf2d066537020a45bb5211fb3aa9359106197d9ad1e17831fbc6f2a71",
       "skillPath": "skills/dart-fix-runtime-errors/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-generate-test-mocks": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "d05e998208c3ce6cb266474d27fc27368428b3d4d633512321f903bfad56f948",
       "skillPath": "skills/dart-generate-test-mocks/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-migrate-to-checks-package": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
-      "computedHash": "e69138975cd07cb1a42ed4f4eeee403221be2aa561e2f914eef0ba9695b23323",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "a4033e45c7d8b7ba21a7b2390ee11c9ff98363620ce4a7d1d57c478b233952ec",
       "skillPath": "skills/dart-migrate-to-checks-package/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-resolve-package-conflicts": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "0bdf74d7a0d3dfcd1b1f8a7d3014d65ad957c19adb3c2724387e3b7c75464725",
       "skillPath": "skills/dart-resolve-package-conflicts/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-run-static-analysis": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "fa93216b2e985fe86cffbc7f9734361205cbe6c7c8d46b21a87beea19bea2066",
       "skillPath": "skills/dart-run-static-analysis/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-setup-ffi-assets": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "396a0abd000388a06d3547b315743b6d416fb86c074700a790f9f8989c8a32ce",
       "skillPath": "skills/dart-setup-ffi-assets/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-use-doc-examples": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
-      "computedHash": "d96eca027e535f535117ca54c7672eeaa3e99fbccb4e7c1f305ae2f984daa159",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "d24b94b92ac46c4abac93d6a170edeb4ca5f8930f97ad144cf4eb8067f6ef283",
       "skillPath": "skills/dart-use-doc-examples/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-use-ffigen": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "6cf19414e11951db1c0bfdf80ca5fa1de235454196a10c50103d734ffe15100b",
       "skillPath": "skills/dart-use-ffigen/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-use-path-package": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
-      "computedHash": "a06659a5b85e4cb810aa79a8a4c3337589efc55974a144fefdcf5fe5e9b54791",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "c6c37a71cd66b8180a625b42facf73679afb0842f8a8b77a6d3f972279178b4d",
       "skillPath": "skills/dart-use-path-package/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-use-pattern-matching": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
-      "computedHash": "fb67dadde323a96488ea59d2a4820d9f57abae2f46ed57b1f2815c411c14a5e3",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "f04e10a491637ab3ffaa4fa49964090d03e8521c9eff7410f7bd37c7eb3d40a7",
       "skillPath": "skills/dart-use-pattern-matching/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-use-primary-constructors": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "c3f9417434d97b846d1b7e02575af550c4656984cdb8d949821be7af4e57440b",
       "skillPath": "skills/dart-use-primary-constructors/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
       "sourceType": "github"
     },
     "dart-write-documentation": {
-      "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
       "computedHash": "672d8e9e5dc290c11eaf58da617a1d07349d0b728f0440cfcf22bf644a50dba6",
       "skillPath": "skills/dart-write-documentation/SKILL.md",
-      "source": "flutter/agent-plugins",
+      "source": "dart-lang/skills",
+      "sourceType": "github"
+    },
+    "dart3-idioms-and-coding-standards": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "a091e4c04ef0114038dea1ccae5fc69325e2acae4704d07e2709c5adf2b8778e",
+      "skillPath": "skills/dart3-idioms-and-coding-standards/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "dartdoc-conventions": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "e881ca18f9ada919be53b115d2797c1b7a9a49a4e6600bdbdce04945dd694202",
+      "skillPath": "skills/dartdoc-conventions/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "data-export-and-restore": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "0cb4645cbbe718b6363c5ee878cc09a88e15880bbce030ef1f95c421df360faa",
+      "skillPath": "skills/data-export-and-restore/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "dependency-hygiene": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "44b83c95dece38c1c2b380fc065d70d59579f488c8af377b73ea7a4a3c00ffa4",
+      "skillPath": "skills/dependency-hygiene/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "design-system-structure": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "c54fc91241a53d9c6b78fc21f3ab7b3d3211384301b6735c163d8a2fde0f4056",
+      "skillPath": "skills/design-system-structure/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "design-taste-frontend": {
@@ -117,6 +201,188 @@
       "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
       "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "eas-app-stores": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "1e7f6e78962fee16491dc004a32656021c972f7f3500222b0e26a115ee3e868c",
+      "skillPath": "plugins/expo/skills/eas-app-stores/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-hosting": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "5066b216cdcd141a633ec1ceed5b2f2c29226686f5f80d510fa3f51c537d90ff",
+      "skillPath": "plugins/expo/skills/eas-hosting/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-observe": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "8dc288db9e9f7c94a645d232886a89a7401a665fc577902242c521d733c8f504",
+      "skillPath": "plugins/expo/skills/eas-observe/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-simulator": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "2ecbc12cdadc403a6ac30f96ef3eb4b94811bb87710d2615a98ec1f1e6752639",
+      "skillPath": "plugins/expo/skills/eas-simulator/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-update": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "e4b54b70ac607f3750f5518bed83bffee3c0d5a1195753058b84c0f42c21473a",
+      "skillPath": "plugins/expo/skills/eas-update/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-update-insights": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "5ac8bd82f12753309f75c231e743f89ecd9e6e2e6af1b552b7d9ce5d56edc205",
+      "skillPath": "plugins/expo/skills/eas-update-insights/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "eas-workflows": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "ecd2bfd95f4057414cf7bae1e2a1d81757b1906e49dd6386ff0a32ab9c2892f1",
+      "skillPath": "plugins/expo/skills/eas-workflows/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "error-handling-typed-results": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "3208615b8edf8966947439689835376011b3e305e16a413c83ce6bf0de5512cf",
+      "skillPath": "skills/error-handling-typed-results/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "expo-animation": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "b16ce0b66ffeb70479baa0095e06495a352debe12894b81ab98dbd40d93d43cd",
+      "skillPath": "plugins/expo/skills/expo-animation/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-app-clip": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "d97a72838c74b1a02f91d48a13ea14b8db5f6f56d2fe31e5c5e060c49fca8e58",
+      "skillPath": "plugins/expo/skills/expo-app-clip/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-brownfield": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "8a1334116a1fd1c0bc0d3d67f1c26e4ea3d5caa795b534a8d5bb13cfa402b941",
+      "skillPath": "plugins/expo/skills/expo-brownfield/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-data-fetching": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "bda9f3549d963b6c518f1c34646b55cc1ec751ed69c128356b7ecb2f371d6c94",
+      "skillPath": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-design-system": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "254dcadd51eadecb0582b8b2ae5083cf958f55fad13bc5d97ebac1f511f770c5",
+      "skillPath": "plugins/expo/skills/expo-design-system/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-dev-client": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "e04d875eff8cbe80ff8179179eea3ed82865c9dbb9eb3172c831dcb4d94e632c",
+      "skillPath": "plugins/expo/skills/expo-dev-client/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-dom": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "5f1a8d6723e2cf30cb080cdfccf5e828f3d2791ec2948629ac52372cd51f1f95",
+      "skillPath": "plugins/expo/skills/expo-dom/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-examples": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "dfbc498b72eefb9a7baebbef4965b9cd8292f46c581b602d59012b88e92cf668",
+      "skillPath": "plugins/expo/skills/expo-examples/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-mascot": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "6b50ac147a6f8ee36cb6d866b819b1b4642c1db9381aa16e05c35f66c0deb4cc",
+      "skillPath": "plugins/expo-experiments/skills/expo-mascot/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-migrate-module": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "cec2c0c413afe390933019334707403f317a9999dcf4f7bd6618e7d19505f854",
+      "skillPath": "plugins/expo-experiments/skills/expo-migrate-module/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-module": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "5bb6039b1d5d6b6ba9639ad992fb18e3d837c46f287036e649ecfcf1088af916",
+      "skillPath": "plugins/expo/skills/expo-module/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-native-ui": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "6f2514b968534810bbabec5003d7ff9caa8553385e19fe6d6a7685ab5882e744",
+      "skillPath": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-overview": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "ca477599d6cc60eae11b8e1e216a5231984e9d3a2327b97067308027ef7fe7f9",
+      "skillPath": "plugins/expo/skills/expo-overview/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-project-structure": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "04c927facb55e9983bb26451f4fa6acbde2b97650c6566942c223be4766a308d",
+      "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-router": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "ee023d92fdf52f8ddf50c267b72e453e592249110e9ad262ed186248bc296199",
+      "skillPath": "plugins/expo/skills/expo-router/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-ui": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "7314eef4d38959d0223f70ed05df364ef67b976dc181fa223cc482af338bc3d2",
+      "skillPath": "plugins/expo/skills/expo-ui/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-upgrade": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "c2300ce4ef5465c8ff657bc4ab6089a2fc153093bcd521535aed0f14ac376520",
+      "skillPath": "plugins/expo/skills/expo-upgrade/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-web-to-native": {
+      "commit": "d7589dd9875ad491421babcd1cc530a330cee9d4",
+      "computedHash": "65528c78dbfdd32470b4f7f68960fd3545e6589d381c04fab44876466dd7c9d8",
+      "skillPath": "plugins/expo/skills/expo-web-to-native/SKILL.md",
+      "source": "expo/skills",
       "sourceType": "github"
     },
     "fastapi-python": {
@@ -154,11 +420,25 @@
       "source": "flutter/agent-plugins",
       "sourceType": "github"
     },
+    "flutter-architecture": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "1c87692b9e17c09a5ca2628959d1f6f5c1eb9182a53f73869fa8e72b65346838",
+      "skillPath": "skills/flutter-architecture/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "flutter-build-responsive-layout": {
       "commit": "ff6d472ee66dbed566c4500edee460c94fde0a02",
       "computedHash": "bdb7ab7ca812ee719237a718376a5f2e15b659201ff66818f1012c5d13751487",
       "skillPath": "skills/flutter-build-responsive-layout/SKILL.md",
       "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "flutter-conventions-index": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "de48515a59273b8de9619659d9e53276d9def1dad22c50fab67d1e762579f608",
+      "skillPath": "skills/flutter-conventions-index/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "flutter-fix-layout-issues": {
@@ -173,6 +453,13 @@
       "computedHash": "48727033cb05de551ef14264112e36e8aec015b3cf955fa2115cfdac6094fe69",
       "skillPath": "skills/flutter-implement-json-serialization/SKILL.md",
       "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "flutter-performance": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "8ca8b7a4171f91bc1d67f8ab235b1941896ef98e5cf4c9411dcc9db7c264404e",
+      "skillPath": "skills/flutter-performance/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "flutter-setup-declarative-routing": {
@@ -194,6 +481,13 @@
       "computedHash": "a9271fff9ed45b37f908ed57acb5e68012f97d887771b6a5efe088649a1d5ec3",
       "skillPath": "skills/flutter-use-http-package/SKILL.md",
       "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "forms-and-input": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "eceedc232260da3f92b75af31b63cd8b15019a9e724d6abd86c3e6b22ac270c2",
+      "skillPath": "skills/forms-and-input/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "frontend-design": {
@@ -539,6 +833,27 @@
       "source": "samber/cc-skills-golang",
       "sourceType": "github"
     },
+    "i18n-rtl-l10n": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "c81882730e53a9af584d4db0b1ee2e5ac64e782656457a5d1c32443b7431555d",
+      "skillPath": "skills/i18n-rtl-l10n/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "lint-and-style-config": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "ecaa6acebfb6af8fc75264834da80fbd6a9a36eec8de82d007cfb959e6932138",
+      "skillPath": "skills/lint-and-style-config/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "local-notifications-scheduler": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "2ae765235467ffbc61dc7f2c74edb13bd4bc238c3e59a9d34e081574913b9d3d",
+      "skillPath": "skills/local-notifications-scheduler/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "mcp-builder": {
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
@@ -546,11 +861,81 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "motion-and-haptics": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "4f6e1103073f034fc787413a7eade62bb4ed019387bfe49fd6920a1b7e34d532",
+      "skillPath": "skills/motion-and-haptics/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "naming-conventions": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "6ef6b7563f9fbbec7cf097fdba13ded3ba058a86e1ab89b87234d68df30f26f4",
+      "skillPath": "skills/naming-conventions/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "navigation-and-routing": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "eb2bdfe9293e22e8c7a2bee9c22307354e68ba9883110ccdfcffe9c20214dae9",
+      "skillPath": "skills/navigation-and-routing/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "persistence-drift": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "ccf8cd80fae8977942fc5e8cb6e1fb043dc4935bd599eeed39049adcf2b65229",
+      "skillPath": "skills/persistence-drift/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "premium-frontend-ui": {
       "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
       "computedHash": "4f538622d5894bd3aac7218faeffe7f8bddd6bb6ca8f4c97632d5bc445d74f94",
       "skillPath": "skills/premium-frontend-ui/SKILL.md",
       "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "project-structure-and-packages": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "e26714529a4b1c4bbc3d6c00a618b45ef0f65975e54415722da04ce9ee61aad3",
+      "skillPath": "skills/project-structure-and-packages/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "release-and-store-shipping": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "bb3cce57f1313996277efaf4540e495ef41e403291175397c78dd4069def24b2",
+      "skillPath": "skills/release-and-store-shipping/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "run-codegen": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "b40c1a93b93d0442639a00d7f0b8d298a368a26044fe258c41fb06be8b9b87ef",
+      "skillPath": "skills/run-codegen/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "run-goldens-rebaseline": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "bace19ce6cb41437aeb18178521c6f4020362fbc5614e1dc130a6c0d20916c77",
+      "skillPath": "skills/run-goldens-rebaseline/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "run-migration": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "a3451e46526eee2c0f231a1eba527fbf9d2fd3fb8ac86b7119c405b233d0f416",
+      "skillPath": "skills/run-migration/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "scaffold-feature-module": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "87f3b5f695a0c643875f7d2fe3452756d77d4f16042db561175ba37b7cf25d28",
+      "skillPath": "skills/scaffold-feature-module/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "secret-scanning": {
@@ -567,11 +952,67 @@
       "source": "github/awesome-copilot",
       "sourceType": "github"
     },
+    "seeded-determinism-and-golden-vectors": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "aebadef209e7a05127824fd831beb52c10b41d710a440f2556278121c7228e13",
+      "skillPath": "skills/seeded-determinism-and-golden-vectors/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "service-boundary-and-native": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "210232287fdc417bac04283d874ba8e786bf740bd3a5f75c7c5142c1b8d1051c",
+      "skillPath": "skills/service-boundary-and-native/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "state-management-riverpod": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "b779beeda28f33b92a480003b9aed6ced0e1ef0e24bde8242f937e20843595ca",
+      "skillPath": "skills/state-management-riverpod/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
     "supabase-postgres-best-practices": {
       "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
       "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
       "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
       "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
+    "testing-strategy": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "23eb06101d09cc0ef6b06806b2e9c493a2cb20d7e5eb42ff47c4bff81a6825c9",
+      "skillPath": "skills/testing-strategy/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "ui-states-and-feedback": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "a0987c8846e40a4a906d73a567eb433a2ac061f7bf17d6cfc1939cc19105c3c2",
+      "skillPath": "skills/ui-states-and-feedback/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "value-objects-money-and-units": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "d88e7cfd626bce7481d12acc84b3ac5c48115a0d518417bb5973ee71c5c2ad21",
+      "skillPath": "skills/value-objects-money-and-units/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "web-design-guidelines": {
@@ -586,6 +1027,20 @@
       "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
       "skillPath": "skills/webapp-testing/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "widget-composition": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "36a33699be2f51f0dc748da97935298973946716d1d38c7945323ae816fb7fd1",
+      "skillPath": "skills/widget-composition/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
+      "sourceType": "github"
+    },
+    "widget-golden-and-a11y-testing": {
+      "commit": "e073e5ea10c963d2c52ab1e423bd314c28a56154",
+      "computedHash": "1b964de7fa8e94a7d744787a1e37cc3ee9e378441fefe5857d89ce06829e6969",
+      "skillPath": "skills/widget-golden-and-a11y-testing/SKILL.md",
+      "source": "zakariaf/Flutter-Skills",
       "sourceType": "github"
     },
     "workers-best-practices": {
