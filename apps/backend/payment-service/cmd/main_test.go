@@ -55,8 +55,8 @@ func TestWebhookVerifiesPaystackAndFulfillsLedgerOnce(t *testing.T) {
 			t.Fatalf("webhook #%d: expected 200, got %d (%s)", i+1, w.Code, w.Body.String())
 		}
 	}
-	if invoiceUpdates != 2 {
-		t.Fatalf("retry should invoke transactional idempotent invoice fulfillment; got %d calls", invoiceUpdates)
+	if invoiceUpdates != 1 {
+		t.Fatalf("retry should not duplicate transactional invoice fulfillment; got %d calls", invoiceUpdates)
 	}
 }
 
@@ -98,6 +98,17 @@ func TestMinorUnitsAndUniqueReference(t *testing.T) {
 	}
 	if ref == ref2 {
 		t.Fatal("references must be unique")
+	}
+}
+
+func TestPaystackNgnFee(t *testing.T) {
+	fee, err := paystackFeeMinor("NGN", 500000)
+	if err != nil || fee != 17500 {
+		t.Fatalf("expected 5000 NGN fee 175 NGN, got %d, %v", fee, err)
+	}
+	fee, err = paystackFeeMinor("NGN", 20000000)
+	if err != nil || fee != 200000 {
+		t.Fatalf("expected fee cap 2000 NGN, got %d, %v", fee, err)
 	}
 }
 
